@@ -1,5 +1,6 @@
 /* Homepage entry. Each behaviour lives in its own module. */
 import { initTheme } from './theme.js';
+import { initSmoothScroll } from './smooth.js';
 import { initNav } from './nav.js';
 import { initClock } from './clock.js';
 import { initPockets } from './pockets.js';
@@ -9,6 +10,7 @@ import { playIntro, initReveals } from './reveal.js';
 import { initCovers } from './covers.js';
 import { initOrb } from './orb.js';
 
+initSmoothScroll();
 initTheme();
 initNav();
 initClock();

@@ -39,6 +39,7 @@ export function initNav() {
     menu.hidden = false;
     openBtn.setAttribute('aria-expanded', 'true');
     document.documentElement.style.overflow = 'hidden';
+    window.__lenis?.stop();
     closeBtn.focus();
     if (!motionOn) return;
     gsap.fromTo(menu, { clipPath: fromButton() }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.6, overwrite: true });
@@ -48,6 +49,7 @@ export function initNav() {
   const close = ({ restore = true } = {}) => {
     openBtn.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
+    window.__lenis?.start();
     const done = () => {
       menu.hidden = true;
       if (motionOn) gsap.set(menu, { clearProps: 'clipPath' });

@@ -54,6 +54,7 @@ function lightbox() {
   const dlg = document.createElement('dialog');
   dlg.className = 'cs-lightbox';
   dlg.setAttribute('aria-label', 'Image viewer');
+  dlg.setAttribute('data-lenis-prevent', '');   // smooth scroll pauses while it's open
   dlg.innerHTML = `
     <div class="cs-lightbox__bar">
       <p class="cs-lightbox__count" aria-live="polite"></p>
@@ -87,6 +88,7 @@ function lightbox() {
     set = group ? $$('[data-open]', group) : [t];
     show(set.indexOf(t));
     dlg.showModal();
+    window.__lenis?.stop();
   });
   dlg.querySelector('[data-lb-close]').addEventListener('click', () => dlg.close());
   dlg.querySelector('[data-lb-prev]').addEventListener('click', () => show(i - 1));
@@ -97,7 +99,7 @@ function lightbox() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
   });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { img.removeAttribute('src'); set[i]?.focus({ preventScroll: true }); });
+  dlg.addEventListener('close', () => { window.__lenis?.start(); img.removeAttribute('src'); set[i]?.focus({ preventScroll: true }); });
 }
 
 /* 4.10 Go deeper: animated open/close, #id opens it, Expand all, print. */
