@@ -4,7 +4,7 @@ format: "case"
 order: 3
 featured: true
 company: "NGFT"
-eyebrow: ["NGFT AI", "Compliance check", "In use"]
+eyebrow: ["NGFT AI", "Compliance check", "In use (beta)"]
 intro: "Helicopter operators must prove their operations manual answers every EASA requirement. They check by hand, page against page, for five to six days a pass. I designed the feature that does the comparison and records why each answer was accepted."
 oneLiner: "A company manual checked against the regulation, requirement by requirement, with every AI verdict traced to a page."
 tags: ["Aviation", "AI native", "Compliance"]
@@ -14,9 +14,9 @@ meta:
   timeline: "1 month to design and validate · 3 months to ship"
   research: "10 people at 8 operators, interviewed, then tested on prototypes"
 status: "in-use"
-statusNote: "Built and in use inside the product"
+statusNote: "Built and in use inside the product, in beta"
 statusAsOf: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-11
 cover:
   video: "/media/compliance-check/cover.mp4"
   poster: "/assets/work/compliance-check/hero.png"
@@ -25,17 +25,16 @@ summary:
   problem: "Checking a manual against the regulation meant reading two documents side by side, which operators described as five to six days of work per check."
   role: "Product designer, end to end, with a domain expert. One month to design and validate, three months to ship."
   changed: "Five steps from reference document to a report that can be handed over, with four verdicts and every answer traced back to a page."
-  result: "Built and in use. Designed entirely from the existing design system, with no new components added while designing it."
+  result: "Shipped in 3 months and in use. Every AI verdict is traced to a page, and the report operators asked for is part of the flow. The time it saves isn't measured yet."
 stats:
-  - value: "5–6 days"
-    label: "what one check takes today"
-    source: "reported"
-    note: "As described by the operators in research. Not yet measured against the new flow."
-  - value: "10 at 8"
-    label: "people interviewed and observed, at 8 operators"
+  - value: "3 months"
+    label: "from brief to shipped MVP"
     source: "count"
-  - value: "4"
-    label: "verdicts: covered, partially, not covered, not applicable"
+  - value: "10 at 8"
+    label: "people interviewed and tested, at 8 operators"
+    source: "count"
+  - value: "140"
+    label: "EASA requirements a manual is checked against"
     source: "count"
   - value: "0"
     label: "new components added while designing it"
@@ -274,6 +273,7 @@ What users ask for often names the outcome they are accountable for rather than 
 
 Today the operator produces the report and the authority signs it outside the system, on paper or as a PDF. That is the seam the MVP deliberately left alone.
 
+- **Measurement.** Nothing is instrumented yet. The first three numbers I'll track are time per check, how many AI verdicts people change, and how many rounds each submission takes with the authority.
 - **The authority side.** I am designing a way for the authority to receive the report and sign it inside the product, so the submission and the signature stop being two different systems.
 - **User feedback.** Operators using it are telling us what is missing. That queue is what the next release is built from.
 - **The report page itself.** It is deliberately temporary. It lives inside the product as an MVP and will be revisited once there is evidence of how people actually use the output.

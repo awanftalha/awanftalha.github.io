@@ -16,7 +16,7 @@ meta:
 status: "in-use"
 statusNote: "Built and in use at some of the operators"
 statusAsOf: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-11
 cover:
   video: "/media/safety-report/cover.mp4"
   poster: "/assets/work/safety-report/hero.png"
@@ -57,7 +57,7 @@ seo:
 
 ## /* What we found */
 
-A BA visited twelve operators and interviewed the safety manager at each one, and observed each procedure closely, which shows the steps people skip when they describe their work. I had access to the legacy system and a recording of a manager using it.
+Our BA visited twelve operators, interviewed the safety manager at each one and watched each procedure closely, which shows the steps people skip when they describe their work. I had hands-on access to the legacy system and a recording of a manager using it, which showed where the time actually goes.
 
 <Quote by="Safety manager, during research">
 A normal report takes about two days.
@@ -87,15 +87,17 @@ Severity and probability sit side by side with the ICAO 5×5 matrix, so every ma
 
 ## /* How I prototyped it */
 
-I designed the flow myself and prototyped it with Claude. Two safety managers tried the prototype, and it was the same version I showed at the concept review.
-
-The sessions didn't change the design. What both managers reacted to was how much the system did on its own.
+I designed the flow and built the prototype with Claude. Two safety managers tested it, and the same version went to the concept review with leadership. Neither session changed the flow. What both managers reacted to was how much the system did on its own.
 
 ## /* Outcome */
 
 The flow is built and in use at some of the operators. The system's logs show the time to analyse a report down from 2–3 days to about 2 hours.
 
 The design goes after the re-typing first, because research named it the biggest pain. The ECCAIRS record is matched from the report itself, and the manager reviews only the exceptions instead of entering dozens of attributes one by one.
+
+## /* Reflection */
+
+Two prototype sessions weren't enough. Both went well, which is the problem: two friendly sessions mostly confirm what you already believe. Next time I'd test with more safety managers before the build, and I'd join the BA on at least some of the operator visits instead of working only from the findings.
 
 <GoDeeper id="problem" title="The problem in full" summary="Every report rebuilt by hand three times, and the three pains research found">
 
@@ -168,11 +170,7 @@ Closing shows what was decided, what is still open and one final action. It stay
 
 <GoDeeper id="response" title="The response" summary="Leadership first, then the people who do the work">
 
-I presented the concept to leadership, then to the safety managers it was designed for. The reaction was immediate, from safety managers and leadership alike.
-
-<Quote by="Safety manager, at the concept review" note="Paraphrased.">
-This is revolutionary.
-</Quote>
+I presented the concept to leadership first, then to the safety managers it was designed for. Both groups backed it straight away, and it went into build.
 
 </GoDeeper>
 

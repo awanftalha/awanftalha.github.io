@@ -9,23 +9,23 @@ intro: "A dispatch platform used by helicopter operators across Europe. The offe
 oneLiner: "Dispatchers quote while the client is still on the line. Offer to full dispatch plan in about 20 minutes, down from 2–3 hours."
 tags: ["Aviation", "Dispatch", "B2B SaaS"]
 meta:
-  role: "Sole designer, end to end"
-  team: "PM · engineering lead · me"
+  role: "Product owner and sole designer, end to end"
+  team: "Me and an engineering lead"
   timeline: "3 months"
-  research: "5 dispatcher interviews · prototype tests built with Claude"
+  research: "5 dispatcher interviews · prototype tests with 4 dispatchers, built with Claude"
 status: "shipped"
 statusNote: "In daily use across 8 operators"
 statusAsOf: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-11
 cover:
   video: "/media/priced-offer/cover.mp4"
   poster: "/assets/work/priced-offer/offer-final.webp"
   alt: "The redesigned offer page, Job & client context: a left rail with the offer, its flights and the document; the job, client and people on the job in the centre; and the commercials with the running total on the right."
 summary:
   problem: "One form served four tasks at once: 60+ fields across 12 parallel tables, so dispatchers wrote the offer on a notepad during the call and typed it in afterwards."
-  role: "Sole designer, end to end. Diagnosis through to shipped build, with a PM and an engineering lead, over 3 months."
+  role: "Product owner and sole designer, from diagnosis to shipped build, working with the engineering lead over 3 months."
   changed: "One rail, one canvas and one ledger, with sixteen states designed, each given a route out."
-  result: "An offer becomes a full dispatch plan in about 20 minutes instead of 2–3 hours, and the notepad step stops being necessary."
+  result: "An offer becomes a full dispatch plan in about 20 minutes instead of 2–3 hours, and dispatchers no longer need the notepad."
 stats:
   - value: "2–3 h → ~20 min"
     label: "from offer to a complete dispatch plan"
@@ -72,16 +72,16 @@ The software was competent at the phase where the dispatcher had time, and usele
 The page failed during the call, so the design starts there. A quick-capture path takes client, date, route and passenger count in one pass and opens the full structure behind it. The test I held it to was the notepad: can a dispatcher type into this as fast as they'd scribble?
 </Decision>
 
-<Decision n="02" title="Derive everything the system already knows">
+<Decision n="02" title="No wizard">
+  <Figure slot="media" src="/media/priced-offer/rejected-directions.webp" alt="Two lo-fi wireframes of directions tried and dropped: the same single page regrouped into sections, and a nine-step wizard." />
+
+A wizard was the obvious fix for "too much on one page". I sketched one and dropped it. Calls don't follow an order: clients give the return date before the aircraft type, and the passenger count halfway through describing the site. The most common job is copying last month's offer for a repeat client and changing the date. A wizard turns that 40-second edit into nine screens. What people actually want from a wizard is knowing what's left, so the left rail shows that, and the dispatcher can still jump anywhere in any order.
+</Decision>
+
+<Decision n="03" title="Derive everything the system already knows">
   <Loop slot="media" src="/media/priced-offer/location-field.mp4" poster="/assets/work/priced-offer/flight.webp" alt="One location field resolving a typed site name, pasted coordinates and a drawn area, with the glyph reporting what it found." posterAlt="The Flight context: aircraft, timing, crew, sequence and vehicles under one flight, with a banner flagging that Allen Johnson is also assigned to FL2 and a Reassign action." device="desktop" />
 
 Offer numbers, overflight legs, prices, crew and call times used to be typed by hand. Now they're derived and marked AUTO. Location became one field that detects whether you typed a site, pasted coordinates or drew an area, which removes about 12 modal round-trips per job.
-</Decision>
-
-<Decision n="03" title="Send is never a dead button">
-  <Loop slot="media" src="/media/priced-offer/send-checklist.mp4" poster="/assets/work/priced-offer/compose.webp" alt="Pressing Send with problems outstanding: the button names the count and the checklist expands, each row jumping to the field that needs it." posterAlt="Compose & send: the offer document assembled from the library and previewed as the client will receive it, with Send on the same screen." device="desktop" />
-
-Pressing Send with problems outstanding names the count and expands the checklist, and each row jumps to the offending field. A missing price shows a dash, never 0, because a zero sums silently into the offer as free work. It cost one character.
 </Decision>
 
 ## /* How I prototyped it */
@@ -238,6 +238,12 @@ Dispatchers need to vary wording job to job, but a freely rearrangeable document
 Locked means unmovable, not uneditable. Only the extra blocks carry drag handles, so the affordance teaches the rule and no error message is needed.
 
 <Figure src="/assets/work/priced-offer/compose.webp" alt="Compose & send: the offer document assembled from the library and previewed as the client will receive it, with Send on the same screen." caption="Compose & send. The document is assembled from the library, previewed as the client will receive it, and sent from the same screen." wide />
+
+### Send is never a dead button
+
+<Loop src="/media/priced-offer/send-checklist.mp4" poster="/assets/work/priced-offer/compose.webp" alt="Pressing Send with problems outstanding: the button names the count and the checklist expands, each row jumping to the field that needs it." posterAlt="Compose & send: the offer document assembled from the library and previewed as the client will receive it, with Send on the same screen." device="desktop" />
+
+Pressing Send with problems outstanding names the count and expands the checklist, and each row jumps to the offending field. A missing price shows a dash, never 0, because a zero sums silently into the offer as free work. It cost one character.
 
 </GoDeeper>
 

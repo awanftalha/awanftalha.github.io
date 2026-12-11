@@ -13,12 +13,20 @@ export async function playIntro() {
   const nav = document.querySelectorAll('.nav > *');
   const name = document.querySelector('[data-scramble="load"]');
   const intro = document.querySelector('[data-intro-lines]');
+  const more = document.querySelector('.hero__more');
   const media = document.querySelector('.hero__media');
 
   // Wait briefly for the fonts so lines split where they will stay.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 150))]);
 
-  const tl = gsap.timeline({ onComplete: () => root.classList.remove('motion') });
+  let split = null;
+  const tl = gsap.timeline({
+    onComplete: () => {
+      root.classList.remove('motion');
+      // Put the heading back as plain text, so it rewraps normally on resize
+      if (split) split.revert();
+    },
+  });
   tl.fromTo(nav, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.04 }, 0);
   if (media) tl.fromTo(media, { opacity: 0 }, { opacity: 1, duration: 1 }, 0.05);
 
@@ -37,12 +45,14 @@ export async function playIntro() {
   if (intro) {
     tl.set(intro, { opacity: 1 }, 0);
     if (has('SplitText')) {
-      const split = window.SplitText.create(intro, { type: 'lines', aria: 'none' });
-      tl.fromTo(split.lines, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 0.25);
+      // Each line rises out of its own mask, so lines never overlap mid-move
+      split = window.SplitText.create(intro, { type: 'lines', mask: 'lines', aria: 'none' });
+      tl.fromTo(split.lines, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0.2);
     } else {
       tl.fromTo(intro, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.25);
     }
   }
+  if (more) tl.fromTo(more, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.55);
   return tl;
 }
 
