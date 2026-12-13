@@ -31,6 +31,7 @@ const work = defineCollection({
       research: z.string().optional(),
       platform: z.string().optional(),
       people: z.string().optional(),
+      screens: z.string().optional(),   // shown after Status, e.g. how the screens were made
     }),
     status: z.enum(['shipped', 'beta', 'trial', 'concept', 'in-use']),
     statusNote: z.string().optional(),

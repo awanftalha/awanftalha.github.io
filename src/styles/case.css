@@ -286,7 +286,7 @@
   top: calc(100% + 6px);
   z-index: 5;
   width: max-content;
-  max-width: 260px;
+  max-width: 220px;   /* the narrowest a tile gets, so it never passes the page edge */
   padding: 8px 10px;
   border-radius: var(--r);
   background: var(--pill);

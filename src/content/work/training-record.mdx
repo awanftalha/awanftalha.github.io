@@ -9,6 +9,7 @@ intro: "Helicopter operators have to prove every pilot on every flight is traine
 oneLiner: "Check outcomes recorded against the training syllabus, so sign-off cannot happen with gaps."
 tags: ["Aviation", "Training", "Compliance"]
 meta:
+  screens: "Names and data in the screens are invented."
   role: "Product owner and sole designer"
   team: "Me, one frontend engineer, one backend engineer"
   timeline: "2 months design · 2 months build"
@@ -123,7 +124,7 @@ NGFT builds dispatch and operations software for helicopter operators. Training 
 1. **Two months of design.** The window was fixed before the scope was. Everything below is a consequence of deciding what fitted inside it.
 2. **It had to live inside the existing operations platform.** Training flights are also operational flights: same aircraft, same crew, same duty hours. A training record kept outside the operations system is a record nobody checks before rostering someone. This single constraint is why the module writes validity back to the crew roster instead of storing it on its own.
 3. **The authority signs on paper.** Licence endorsements leave the system and come back as a scan. No design decision could pretend that loop was closed, so the screens say so on their face.
-4. **The company's design system already existed.** I did not build the library. Anything new had to earn its place against what was already there.
+4. **It had to use the design system I built for NGFT.** Anything new had to earn its place against what was already there.
 
 </GoDeeper>
 
@@ -244,7 +245,7 @@ This is a record an operator gets audited on. What the screens do when things go
 
 <GoDeeper id="system" title="System work" summary="Three new components across sixteen screens, and a reason for each">
 
-The company's design system already existed. I did not build it, and this module is not an excuse to fork it. Sixteen screens produced three new components. Everything else is existing Button, Text field, Textarea, Select, Checkbox, Toggle, Lozenge, Badge, Tag, Avatar, Side nav, Top nav and the Stepper.
+The module uses the design system I built for NGFT, and it wasn't going to be the excuse to fork it. Sixteen screens produced three new components. Everything else is existing Button, Text field, Textarea, Select, Checkbox, Toggle, Lozenge, Badge, Tag, Avatar, Side nav, Top nav and the Stepper.
 
 | Component | Variants | Why it exists |
 |---|---|---|

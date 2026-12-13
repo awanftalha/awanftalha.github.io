@@ -311,6 +311,10 @@ section { scroll-margin-top: 0; }
   gap: 40px 32px;
   padding: 80px var(--gutter) 0;
 }
+/* Never more than three in a row (3 × 290 + 2 × 32), so five cards sit 3 + 2. */
+@media (min-width: 768px) {
+  .apps { padding-inline: max(var(--gutter), calc((100% - 936px) / 2)); }
+}
 .pocket {
   position: relative;
   display: block;

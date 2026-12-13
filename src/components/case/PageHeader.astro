@@ -27,6 +27,7 @@ const meta = keys.map(([label, k]) => [label, d.meta[k]]).filter(([, v]) => v);
       <dt>Status</dt>
       <dd>{STATUS[d.status]}{d.statusNote && <span class="cs-meta__soft"> · {d.statusNote}</span>}<span class="cs-meta__soft"> · Status as of {month(d.statusAsOf)}</span></dd>
     </div>
+    {d.meta.screens && <div><dt>Screens</dt><dd>{d.meta.screens}</dd></div>}
     <div><dt>Updated</dt><dd><time datetime={d.updated.toISOString().slice(0, 10)}>{month(d.updated)}</time></dd></div>
     {rt && (rt.hasDeeper
       ? <div><dt>Reading</dt><dd>{rt.skim} min skim · {rt.full} min full</dd></div>
