@@ -22,17 +22,30 @@ export function scrambleTo(el, text, { duration = 0.4, speed = 1, revealDelay = 
   if (!hold) {
     return gsap.to(el, { duration, ease: 'none', overwrite: true, scrambleText: { text, chars: CHARS, speed, revealDelay } });
   }
-  const w = el.getBoundingClientRect().width;
-  const prev = { width: el.style.width, display: el.style.display };
-  if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
-  el.style.width = `${Math.ceil(w)}px`;
-  el.style.whiteSpace = 'nowrap';
+  // Save the element's own styles once, before the first hold. A second
+  // hover during a scramble must not save the held styles as the originals,
+  // or the element would stay a fixed-width block after it ends.
+  if (!el._scrambleHeld) {
+    el._scrambleHeld = { width: el.style.width, display: el.style.display, whiteSpace: el.style.whiteSpace };
+    const w = el.getBoundingClientRect().width;
+    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+    el.style.width = `${Math.ceil(w)}px`;
+    el.style.whiteSpace = 'nowrap';
+  }
+  const release = () => {
+    const prev = el._scrambleHeld;
+    if (!prev) return;
+    el._scrambleHeld = null;
+    el.style.width = prev.width;
+    el.style.display = prev.display;
+    el.style.whiteSpace = prev.whiteSpace;
+  };
   return gsap.to(el, {
     duration,
     ease: 'none',
     overwrite: true,
     scrambleText: { text, chars: CHARS, speed, revealDelay, tweenLength: false },
-    onComplete: () => { el.style.width = prev.width; el.style.display = prev.display; el.style.whiteSpace = ''; },
+    onComplete: release,
   });
 }
 

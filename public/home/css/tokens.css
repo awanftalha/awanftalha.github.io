@@ -19,6 +19,7 @@
   color-scheme: light;
 
   /* Colour: light */
+  --accent: #f4741c;        /* the orb's orange (orb.js), for hover */
   --bg: #fbfbfb;
   --surface: #ffffff;
   --text: #1c1c1c;

@@ -163,8 +163,11 @@ html.theme-switching *::after {
   gap: 24px;
   font-weight: 600;
 }
-.nav__links a { padding: 6px 0; transition: color var(--d-micro) var(--ease); }
-.nav__links a:hover { color: var(--text-muted); }
+/* Inline-block from the start, so the hover scramble (which holds the width
+   of an inline-block) never changes the box. The negative margin cancels the
+   padding, so the links sit where they always did and keep their hit area. */
+.nav__links a { display: inline-block; padding: 6px 0; margin: -6px 0; transition: color var(--d-micro) var(--ease); }
+.nav__links a:hover { color: var(--accent); }
 .nav__actions { display: flex; align-items: center; gap: 6px; }
 .nav__divider { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
 .nav__menu-btn { display: none; }
