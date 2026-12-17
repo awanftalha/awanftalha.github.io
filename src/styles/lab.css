@@ -1,0 +1,100 @@
+/* Hobby Lab: the /hobby-lab grid and the project pages. Everything else
+   comes from the homepage (home.css) and the case studies (case.css); this
+   file only adds the few layouts those don't have. */
+
+/* Nav: mark Hobby Lab as the current page */
+.nav__links a[aria-current="page"],
+.menu__links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* ---------------------------------------------------------------- /hobby-lab */
+
+/* The homepage's work grid, inside the page width. */
+.lab-grid {
+  max-width: var(--media);
+  margin: 72px auto 0;
+  padding: 0;
+}
+/* Covers are 2:1, not the homepage's 16:9, so nothing is cropped. */
+.lab-card .card__media { aspect-ratio: 2 / 1; background: var(--chip); }
+.lab-card .card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------------------------------------------------------------- Project page */
+
+/* Hero: three screens in a row, at every width. */
+.lab-hero-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 900px;
+  margin: 56px auto 0;
+}
+
+/* Section heads: "01 The idea" as the site's code-comment title, then the
+   heading as a card-size title. */
+.lab-section-head { text-align: center; }
+.lab-section-head h2 {
+  margin-top: 12px;
+  font-size: var(--fs-card);
+  line-height: 1.15;
+  letter-spacing: var(--track-heading);
+  text-wrap: balance;
+}
+.cs-content > .lab-section-head { margin-top: 120px; }
+.cs-content > .lab-section-head + * { margin-top: 40px; }
+
+/* Three cards: the case studies' summary cards, three across. */
+.lab-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-cards .cs-summary__label { color: var(--text); font-size: var(--fs-prose); }
+@media (max-width: 899px) { .lab-cards { grid-template-columns: 1fr; } }
+
+/* The flow: a numbered list, two columns on desktop, read across. */
+.lab-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px var(--gap);
+  counter-reset: step;
+  font-size: var(--fs-prose);
+  line-height: 1.45;
+}
+.lab-steps li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  padding-top: 12px;
+  border-top: var(--hairline);
+  counter-increment: step;
+}
+.lab-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cs-content .lab-steps li + li { margin-top: 0; }
+@media (max-width: 767px) { .lab-steps { grid-template-columns: 1fr; } }
+
+/* Screens: 4 across on desktop, 2 on phones. */
+.cs-gallery.lab-screens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); }
+@media (max-width: 767px) { .cs-gallery.lab-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Constraints table: each row stacks on phones instead of scrolling. */
+@media (max-width: 767px) {
+  .lab-stack table { min-width: 0; }
+  .lab-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lab-stack tr { display: block; padding: 12px 0; border-bottom: var(--hairline); }
+  .lab-stack td { display: block; padding: 0; border-bottom: 0; }
+  .lab-stack td + td { margin-top: 4px; }
+}
+
+/* Build and next */
+.lab-next-title { font-size: var(--fs-prose); font-weight: 600; }
+.cs-content > .lab-next-title { margin-top: 40px; }
+.cs-content > .lab-next-title + p { margin-top: 8px; }
+.lab-phone { max-width: 320px; }
+
+/* End of page */
+.lab-back { margin-top: 96px; text-align: center; }
+.lab-back a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.lab-back svg { width: 14px; height: 14px; transform: rotate(-135deg); }

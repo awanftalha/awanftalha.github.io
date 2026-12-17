@@ -1,0 +1,161 @@
+---
+// /hobby-lab/carhis. Built from the case-study parts (case.css and
+// src/components/case), so it reads like the rest of talha.design. The
+// CarHis look (lime, Outfit) stays inside the screenshots.
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/site/Cta.astro';
+import Figure from '../../components/case/Figure.astro';
+import Gallery from '../../components/case/Gallery.astro';
+import Table from '../../components/case/Table.astro';
+import Stats from '../../components/case/Stats.astro';
+import '../../styles/case.css';
+import '../../styles/lab.css';
+
+const img = (name) => `/assets/hobby-lab/carhis/${name}.webp`;
+
+const hero = [
+  ['welcome', "CarHis welcome screen: a Corolla card at ~48,312 km over a Civic card, the heading Your car's whole history, and a Get started button."],
+  ['connect-car', 'CarHis Connect your car screen listing the Bluetooth devices paired with the phone, with Corolla BT selected and a Link Corolla BT button.'],
+  ['garage', 'CarHis Garage screen showing two cars, a Corolla with auto tracking on and a Civic, each with its next service.'],
+];
+
+const screens = [
+  ['add-car', "CarHis Add your car screen with nickname, make, model, year, number plate and today's odometer of 48,274 km."],
+  ['allow-tracking', 'CarHis Set up tracking screen asking for nearby devices, location, notifications and battery saver one at a time, with 1 of 4 done.'],
+  ['all-set', 'CarHis setup finished screen: Corolla is ready, with its odometer, car Bluetooth and automatic tracking confirmed.'],
+  ['vehicle', 'CarHis Corolla screen with an estimated odometer of ~48,312 km, the next and last service, and recent trips.'],
+  ['driving', 'CarHis Corolla screen during a drive: 12.4 km this trip, the odometer after it, and a note that tracking keeps running when CarHis is closed.'],
+  ['trips', 'CarHis Trips screen with a 3.1 km trip at a top speed of 18 km/h waiting for review, above the trips from today and yesterday.'],
+  ['trip-details', 'CarHis trip review sheet asking which car a 3.1 km trip was in, with Count it for Corolla and Not a drive, delete it.'],
+  ['odometer-check-in', 'CarHis Quick odometer check asking for the reading on the dash, with 48,290 km entered and a Save reading button.'],
+  ['due', 'CarHis Due screen with an overdue air filter, brake pads due soon and the services coming up across both cars.'],
+  ['service-history', 'CarHis Service history screen with Rs 22,000 spent in 2026, filters by service type, services grouped by year, and an Export PDF button.'],
+  ['service-schedule', 'CarHis Service schedule screen listing each service interval by distance or time, with a switch for each one.'],
+  ['tracking-health', 'CarHis Tracking health screen: the last drive detected, permissions with the battery saver still to fix, and battery steps for a Xiaomi phone.'],
+];
+
+const constraints = [
+  ["Car Bluetooth doesn't share the odometer", 'Bluetooth only identifies the car. GPS measures, odometer check-ins correct, and estimates are marked with ~.'],
+  ['Android 12 and later block starting a location service from the background', "The car is linked through Android's Companion Device system, which allows that start."],
+  ["Phone makers' battery savers kill background apps", 'A Tracking health screen checks permissions and walks through the battery settings for each phone brand.'],
+  ['A walk with earbuds looks like a drive', 'Trips with a top speed under 25 km/h go to a review list instead of counting.'],
+  ['Location all the time is a big ask', 'Raw GPS points never leave the phone. Only distance and start and end times are stored.'],
+  ["iPhones can't watch for a car's Bluetooth in the background", 'Android only for now, with car detection kept in its own native module.'],
+  ['A solo hobby project with no user research', 'Designed for my own car first, with a one-week real-drive test planned before building everything around auto-tracking.'],
+];
+
+const flow = [
+  "Add your car and today's odometer",
+  "Pick the car's Bluetooth from paired devices",
+  'Allow tracking, one permission at a time',
+  'See every car in the garage',
+  'Drive. Tracking starts on its own',
+  "Review trips that weren't drives",
+  'Confirm the odometer when asked',
+  'Log a service with receipt photos',
+  "See what's due across all cars",
+  'Export the history as a PDF for a buyer',
+];
+---
+<Base title="CarHis" description="Car service history, with mileage that tracks itself." path="/hobby-lab/carhis" ogImage="/assets/og/carhis.png" ogImageWidth={1200} ogImageHeight={600}>
+  <article class="cs-page cs-page--case cs-page--app" aria-labelledby="cs-title">
+    <header class="cs-head">
+      <h1 class="cs-head__title" id="cs-title">CarHis</h1>
+      <p class="cs-head__intro">An Android app for my car's service history. It keeps every service in one place, reminds me before the next one is due, and updates the mileage on its own when my phone connects to the car's Bluetooth.</p>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd>Product design and Android build</dd></div>
+        <div><dt>Platform</dt><dd>Android, Flutter and Kotlin</dd></div>
+        <div><dt>Status</dt><dd>Working APK on my phone</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+
+    <div class="lab-hero-screens">
+      {hero.map(([name, alt]) => <Figure src={img(name)} alt={alt} eager />)}
+    </div>
+
+    <div class="cs-body">
+      <div class="cs-content">
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>01 The idea<span aria-hidden="true"> */</span></p>
+          <h2>Reminders are only as good as the mileage</h2>
+        </header>
+        <p>Most service intervals are counted in kilometres, and few people keep typing their odometer into an app. So CarHis had to know how far the car has gone without being asked.</p>
+        <div class="cs-summary lab-cards is-wide">
+          <div class="cs-summary__card">
+            <h3 class="cs-summary__label">Bluetooth tells it which car.</h3>
+            <p>When the phone connects to a car's stereo, CarHis knows which car you're in. The stereo shares no mileage, only that it's connected.</p>
+          </div>
+          <div class="cs-summary__card">
+            <h3 class="cs-summary__label">GPS measures the drive.</h3>
+            <p>Tracking runs from connect to disconnect. Only distance and times are kept, and the route never leaves the phone.</p>
+          </div>
+          <div class="cs-summary__card">
+            <h3 class="cs-summary__label">The odometer is the truth.</h3>
+            <p>A quick reading every few weeks corrects any drift. Until then, the number on screen carries a ~ to show it's an estimate.</p>
+          </div>
+        </div>
+        <aside class="cs-note">Auto-tracking is the convenience. A real odometer reading is always the source of truth.</aside>
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>02 The flow<span aria-hidden="true"> */</span></p>
+          <h2>In the order you meet it</h2>
+        </header>
+        <ol class="lab-steps is-wide">
+          {flow.map((step) => <li>{step}</li>)}
+        </ol>
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>03 Screens<span aria-hidden="true"> */</span></p>
+          <h2>From setup to service history</h2>
+        </header>
+        <Gallery class="lab-screens">
+          {screens.map(([name, alt]) => <Figure src={img(name)} alt={alt} />)}
+        </Gallery>
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>04 The system<span aria-hidden="true"> */</span></p>
+          <h2>One small design system</h2>
+        </header>
+        <p>Off-white ground, near-black cards and a single lime accent, with type set in Outfit. Every screen is built from shared components and variables, and the colours already have light and dark values.</p>
+        <Stats stats={[
+          { value: '24', label: 'screens' },
+          { value: '7', label: 'flows' },
+          { value: '26', label: 'components' },
+          { value: '32', label: 'design tokens' },
+        ]} />
+        <Figure src={img('system')} alt="CarHis design system parts: three vehicle cards in lime, black and white, the tab bar, two buttons, three status chips and the CarHis logo." wide />
+        <aside class="cs-note">Light mode is designed. The dark values exist in the variables but no dark screens are drawn yet.</aside>
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>05 Constraints<span aria-hidden="true"> */</span></p>
+          <h2>What the platform wouldn't do</h2>
+        </header>
+        <Table class="lab-stack is-wide">
+          <thead><tr><th scope="col">The limit</th><th scope="col">What I did</th></tr></thead>
+          <tbody>
+            {constraints.map(([limit, did]) => <tr><td>{limit}</td><td>{did}</td></tr>)}
+          </tbody>
+        </Table>
+
+        <header class="lab-section-head">
+          <p class="cs-section-title"><span aria-hidden="true">/* </span>06 Build and next<span aria-hidden="true"> */</span></p>
+          <h2>Designed in Figma. Built with Claude Code.</h2>
+        </header>
+        <p>I designed CarHis in Figma, then built it as a Flutter app with a native Kotlin tracking engine, using Claude Code to write the code from a written spec and a screen map of the Figma file.</p>
+        <p class="lab-status"><span class="chip">Working APK on my phone</span></p>
+        <h3 class="lab-next-title">Next: Ask CarHis.</h3>
+        <p>Describe a problem or send a photo of a warning light, and get guidance for your exact car, with its service history as context.</p>
+        <div class="lab-phone">
+          <Figure src={img('ask-carhis')} alt="CarHis Ask CarHis screen: a photo of a dashboard warning light, the question about it, and guidance on the oil pressure light with suggested follow-ups." />
+        </div>
+
+        <p class="lab-back"><a href="/hobby-lab"><svg aria-hidden="true"><use href="#i-out"/></svg><span data-scramble-hover>Back to Hobby Lab</span></a></p>
+      </div>
+    </div>
+  </article>
+
+  <Cta />
+  <script>import '../../scripts/case.js';</script>
+</Base>

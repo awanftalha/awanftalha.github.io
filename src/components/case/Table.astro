@@ -1,7 +1,9 @@
 ---
 // 4.17 Markdown tables: wrapped so a wide table scrolls inside itself on
 // mobile, never the page. Keyboard users can focus and scroll it.
+// `class` adds a layout variant.
+const { class: extra } = Astro.props;
 ---
-<div class="cs-table" tabindex="0" role="region" aria-label="Table, scroll sideways if needed">
+<div class:list={['cs-table', extra]} tabindex="0" role="region" aria-label="Table, scroll sideways if needed">
   <table><slot /></table>
 </div>

@@ -1,5 +1,6 @@
 ---
 // 4.12 Gallery: the full screen set as a grid of Figures. Each opens in the
-// lightbox; arrow keys move through the set.
+// lightbox; arrow keys move through the set. `class` adds a layout variant.
+const { class: extra } = Astro.props;
 ---
-<div class="cs-gallery is-wide"><slot /></div>
+<div class:list={['cs-gallery', 'is-wide', extra]}><slot /></div>

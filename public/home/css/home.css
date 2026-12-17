@@ -193,7 +193,8 @@ html.theme-switching *::after {
 .menu__links a { font-size: var(--fs-section); font-weight: 600; letter-spacing: var(--track-heading); }
 .menu__foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-@media (max-width: 767px) {
+/* The five nav links need about 840px beside the brand and the buttons. */
+@media (max-width: 839px) {
   .nav__links,
   .nav__actions { display: none; }
   .nav__menu-btn { display: inline-grid; }

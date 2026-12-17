@@ -71,5 +71,5 @@ export function initNav() {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
-  matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches && !menu.hidden) close({ restore: false }); });
+  matchMedia('(min-width: 840px)').addEventListener('change', (e) => { if (e.matches && !menu.hidden) close({ restore: false }); });
 }

@@ -1,0 +1,42 @@
+---
+// /hobby-lab: side projects. The cards come from src/data/hobby-lab.js and
+// use the homepage's work-grid card, so they look like the Featured Work.
+import Base from '../layouts/Base.astro';
+import Cta from '../components/site/Cta.astro';
+import { projects } from '../data/hobby-lab.js';
+import { dims } from '../lib/media.js';
+import '../styles/case.css';
+import '../styles/lab.css';
+
+const intro = 'Side projects I design and build for myself, start to finish.';
+---
+<Base title="Hobby Lab" description={intro} path="/hobby-lab" ogImage="/assets/og/carhis.png" ogImageWidth={1200} ogImageHeight={600} ogType="website">
+  <article class="cs-page cs-page--case" aria-labelledby="cs-title">
+    <header class="cs-head">
+      <h1 class="cs-head__title" id="cs-title">Hobby Lab</h1>
+      <p class="cs-head__intro">{intro}</p>
+    </header>
+
+    <div class="work-grid lab-grid">
+      {projects.map((p, i) => {
+        const size = dims(p.cover);
+        return (
+          <a class="card lab-card" href={`/hobby-lab/${p.slug}`} data-cursor-text={`View ${p.title}`}>
+            <div class="card__media">
+              <img src={p.cover} alt={p.coverAlt} width={size?.width} height={size?.height} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+            <div class="card__meta">
+              <ul class="card__tags" aria-label="Tags">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+              <div>
+                <h2 class="card__title">{p.title}</h2>
+                <p class="card__desc">{p.line}</p>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </article>
+
+  <Cta />
+</Base>

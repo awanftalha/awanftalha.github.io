@@ -1,7 +1,7 @@
 ---
 // 4.2 Stats: 3–4 tiles. Big value, label, and a small source label. A note,
 // when there is one, opens in a small popover on hover, focus or tap.
-interface Stat { value: string; label: string; source: string; note?: string }
+interface Stat { value: string; label: string; source?: string; note?: string }
 interface Props { stats: Stat[] }
 const { stats } = Astro.props;
 const SOURCE = {
@@ -27,7 +27,7 @@ const uid = Math.random().toString(36).slice(2, 7);
             </button>
             <span class="cs-stat__note" id={`note-${uid}-${i}`} role="note">{s.note}</span>
           </span>
-        ) : (
+        ) : s.source && (
           <span class="cs-stat__source">{SOURCE[s.source] ?? s.source}</span>
         )}
       </div>

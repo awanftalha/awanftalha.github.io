@@ -8,14 +8,15 @@ interface Props {
   alt: string;           // required: every image needs alt text
   caption?: string;
   wide?: boolean;
+  eager?: boolean;        // load at once (images in the first screen)
 }
-const { src, alt, caption, wide = false } = Astro.props;
+const { src, alt, caption, wide = false, eager = false } = Astro.props;
 const size = dims(src);
 if (!onDisk(src)) warn(`Figure image not found: ${src}`);
 ---
 <figure class:list={['cs-figure', { 'is-wide': wide }]}>
   <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption={caption}>
-    <img src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+    <img src={src} alt={alt} width={size?.width} height={size?.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </button>
   {caption && <figcaption class="cs-caption">{caption}</figcaption>}
 </figure>
