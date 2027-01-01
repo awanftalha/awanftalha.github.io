@@ -61,7 +61,30 @@ function onHover(card, { enter, leave, once }) {
   }
 }
 
+/* A card that slides under a still pointer while the page scrolls is not being
+   looked at yet. Its hover waits until the scroll has settled, so five
+   animations don't start and stop on the way past and make the scroll stutter. */
+function hoverAfterScroll() {
+  let card = null, timer = 0;
+  const gliding = () => { const l = window.__lenis; return !!l && !!l.isScrolling && Math.abs(l.velocity) > 1; };
+  const settle = () => {
+    if (!card) return;
+    if (gliding()) { timer = setTimeout(settle, 80); return; }
+    const c = card;
+    card = null;
+    if (c.matches(':hover')) c.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+  };
+  document.addEventListener('pointerenter', (e) => {
+    if (!e.isTrusted || e.pointerType !== 'mouse' || !e.target.matches?.('.work-grid .card') || !gliding()) return;
+    e.stopImmediatePropagation();
+    card = e.target;
+    clearTimeout(timer);
+    timer = setTimeout(settle, 80);
+  }, true);
+}
+
 export function initCovers() {
+  hoverAfterScroll();
   initOpsTimer();
   // The live site's graphics (NGFT SMS, AI Compliance, Training) already play
   // only on hover/focus, and once in view on touch.
@@ -74,15 +97,20 @@ export function initCovers() {
 
   // The product demos (NGFT OPS, HX Insight) run in iframes: the card tells
   // them when it is hovered. They rest on one frame and settle back to it.
-  // Each demo loads only when its card comes within 300px of the screen,
-  // so it never competes with the top of the page.
+  // Each demo loads once the page is up and the browser is idle, one at a time,
+  // so it neither competes with the top of the page nor makes the scroll
+  // stutter by loading just as its card arrives. Anyone who scrolls down
+  // sooner gets it from 900px away.
   const frames = [...document.querySelectorAll('.cover--embed iframe[data-src]')];
   const load = (f) => { if (!f.src) f.src = f.dataset.src; };
   if ('IntersectionObserver' in window) {
     const near = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { load(e.target); near.unobserve(e.target); }
-    }), { rootMargin: '300px 0px' });
+    }), { rootMargin: '900px 0px' });
     frames.forEach((f) => near.observe(f));
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
+    const rest = () => frames.forEach((f, i) => setTimeout(() => idle(() => load(f)), 1800 + i * 700));   // after the intro
+    if (document.readyState === 'complete') rest(); else addEventListener('load', rest, { once: true });
   } else frames.forEach(load);
 
   document.querySelectorAll('.cover--embed iframe').forEach((frame) => {

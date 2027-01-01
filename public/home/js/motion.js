@@ -1,4 +1,4 @@
-/* Shared motion setup: GSAP and its plugins (loaded from jsDelivr before the
+/* Shared motion setup: GSAP and its plugins (from home/vendor, loaded before the
    modules run), the one "main" easing curve, and the reduced-motion flag. */
 
 export const gsap = window.gsap || null;

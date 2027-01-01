@@ -5,7 +5,7 @@
 // recording that isn't made yet). When the video exists, its same-path .webp
 // first frame is preferred as the poster. Reduced motion: poster + a small
 // play button. Optional device frame drawn in CSS.
-import { onDisk, posterFor, dims, warn } from '../../lib/media.js';
+import { onDisk, posterFor, dims, warn, light } from '../../lib/media.js';
 
 interface Props {
   src?: string;
@@ -19,7 +19,7 @@ interface Props {
 }
 const { src, poster, alt, posterAlt, caption, device = 'none', ratio, priority = false } = Astro.props;
 const hasVideo = onDisk(src);
-const posterSrc = hasVideo ? posterFor(src, poster) : poster;
+const posterSrc = light(hasVideo ? posterFor(src, poster) : poster);
 const size = posterSrc ? dims(posterSrc) : null;
 if (src && !hasVideo) warn(`Loop not made yet, showing poster: ${src}`);
 if (posterSrc && !onDisk(posterSrc)) warn(`Poster not found: ${posterSrc}`);

@@ -4,7 +4,7 @@
 // Several in a row are grouped into a MomentStrip at build time; inside a
 // Timeline they become a compact vertical list.
 import Loop from './Loop.astro';
-import { isVideo, posterFor, dims, onDisk, warn } from '../../lib/media.js';
+import { isVideo, posterFor, dims, onDisk, warn, light } from '../../lib/media.js';
 
 interface Props { time?: string; title: string; src?: string; alt: string }
 const { time, title, src, alt } = Astro.props;
@@ -19,7 +19,7 @@ if (src && !video && !onDisk(src)) warn(`Moment image not found: ${src}`);
         <Loop src={src} poster={posterFor(src, undefined)} alt={alt} posterAlt={alt} />
       ) : (
         <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption={time ? `${time} · ${title}` : title}>
-          <img src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+          <img src={light(src)} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
         </button>
       )}
     </div>

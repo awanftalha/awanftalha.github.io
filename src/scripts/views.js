@@ -22,7 +22,7 @@ if (bar) {
   };
 
   /* Its first pictures, fetched while the visitor reads, so the switch is instant. */
-  const warm = () => [...panel.study.querySelectorAll('img')].slice(0, 4).forEach((i) => { i.loading = 'eager'; });
+  const warm = () => [...panel.study.querySelectorAll('img')].slice(0, 4).forEach((i) => { i.fetchPriority = 'low'; i.loading = 'eager'; });
 
   function show(k, { y = pos[k], focus = false } = {}) {
     if (k === now) return;

@@ -47,12 +47,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600&display=swap"></noscript>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
+<!-- main.js's own imports, named here so they all download at once -->
+<link rel="modulepreload" fetchpriority="low" href="home/vendor/lenis-1.3.32.min.mjs">
+<link rel="modulepreload" fetchpriority="low" href="home/js/theme.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/smooth.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/nav.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/clock.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/pockets.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/scramble.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/cursor.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/reveal.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/covers.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/orb.js">
+<link rel="modulepreload" fetchpriority="low" href="home/js/motion.js">
+<script src="home/vendor/gsap-3.15.1.min.js" defer></script>
+<script src="home/vendor/CustomEase-3.15.1.min.js" defer></script>
+<script src="home/vendor/ScrollTrigger-3.15.1.min.js" defer></script>
+<script src="home/vendor/SplitText-3.15.1.min.js" defer></script>
+<script src="home/vendor/ScrambleTextPlugin-3.15.1.min.js" defer></script>
 <script src="home/js/compliance-thumb.js" defer></script>
 <script src="home/js/sms-thumb.js" defer></script>
 <script src="home/js/training-thumb.js" defer></script>

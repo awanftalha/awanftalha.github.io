@@ -134,7 +134,7 @@ function goDeeper() {
     const d = target?.closest('[data-deeper]');
     if (d && !d.open) {
       d.open = true;
-      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+      requestAnimationFrame(() => (window.__lenis ? window.__lenis.scrollTo(target) : target.scrollIntoView({ block: 'start' })));
     }
   };
   openHash();

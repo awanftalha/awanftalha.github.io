@@ -24,7 +24,7 @@
 .viewbar[data-on=study] .viewbar__ink { transform: translateX(-50%); }
 
 /* Space under the bar: as much as above it, then the page's own breathing room. */
-.views { position: relative; }
+.views { position: relative; --bar-h: 68px; }   /* the tab bar and the gap above it */
 .views > [hidden] { display: none; }
 #showcase > .cs-page { padding-top: calc(var(--nav-h) + 108px); }
 #case-study > .cs-page { padding-top: calc(var(--nav-h) + 116px); }

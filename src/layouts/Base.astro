@@ -56,11 +56,19 @@ const og = new URL(ogImage, site).href;
 <link rel="stylesheet" href="/home/css/tokens.css">
 <link rel="stylesheet" href="/home/css/home.css">
 <slot name="head" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" defer></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
+{/* The modules below, named here so they all download at once */}
+<link rel="modulepreload" fetchpriority="low" href="/home/vendor/lenis-1.3.32.min.mjs">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/theme.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/smooth.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/nav.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/clock.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/scramble.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/cursor.js">
+<link rel="modulepreload" fetchpriority="low" href="/home/js/motion.js">
+<script is:inline src="/home/vendor/gsap-3.15.1.min.js" defer></script>
+<script is:inline src="/home/vendor/CustomEase-3.15.1.min.js" defer></script>
+<script is:inline src="/home/vendor/ScrollTrigger-3.15.1.min.js" defer></script>
+<script is:inline src="/home/vendor/ScrambleTextPlugin-3.15.1.min.js" defer></script>
 <script is:inline type="module">
   /* The homepage's own modules: theme toggle, mobile menu, Lahore clock,
      hover scramble and cursor label. */

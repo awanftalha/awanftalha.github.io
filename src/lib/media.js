@@ -10,6 +10,13 @@ export function onDisk(src) {
   return typeof src === 'string' && src.startsWith('/') && fs.existsSync(file(src));
 }
 
+/** The WebP beside a PNG (scripts/webp.mjs makes it): the same picture, far
+    smaller. Anything without one is served as it is. */
+export function light(src) {
+  const webp = typeof src === 'string' ? src.replace(/\.png$/i, '.webp') : src;
+  return webp !== src && onDisk(webp) ? webp : src;
+}
+
 /** Warn about missing media while developing; silent in builds. */
 export function warn(msg) {
   if (import.meta.env.DEV) console.warn(`[case] ${msg}`);

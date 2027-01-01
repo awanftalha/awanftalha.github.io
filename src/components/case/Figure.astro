@@ -1,7 +1,7 @@
 ---
 // 4.18 Figure: an image with a caption. Opens in the lightbox. `wide` breaks
 // out to the media width. Inside a DeviceStrip it gets that strip's frame.
-import { dims, onDisk, warn } from '../../lib/media.js';
+import { dims, onDisk, warn, light } from '../../lib/media.js';
 
 interface Props {
   src: string;
@@ -16,7 +16,7 @@ if (!onDisk(src)) warn(`Figure image not found: ${src}`);
 ---
 <figure class:list={['cs-figure', { 'is-wide': wide }]}>
   <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption={caption}>
-    <img src={src} alt={alt} width={size?.width} height={size?.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img src={light(src)} alt={alt} width={size?.width} height={size?.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </button>
   {caption && <figcaption class="cs-caption">{caption}</figcaption>}
 </figure>

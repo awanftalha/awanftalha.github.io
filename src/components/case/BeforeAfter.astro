@@ -3,7 +3,7 @@
 // real <input type="range">, so it works with the keyboard. Below 768px it
 // always stacks, labelled BEFORE / AFTER. If one of the two files doesn't
 // exist yet, the other is shown on its own with the caption.
-import { onDisk, dims, warn } from '../../lib/media.js';
+import { onDisk, dims, warn, light } from '../../lib/media.js';
 
 interface Props {
   before: string;
@@ -31,9 +31,9 @@ const ratio = tallest ? `${tallest.width} / ${tallest.height}` : '16 / 10';
 <figure class:list={['cs-ba', 'is-wide', `cs-ba--${both ? mode : 'single'}`]}>
   {both && mode === 'slider' && (
     <div class="cs-ba__stage" data-ba style={`--pos: 50%; --ratio: ${ratio}`} data-cursor-text="Drag">
-      <img class="cs-ba__img" src={before} alt={beforeAlt} width={b?.width} height={b?.height} loading="lazy" decoding="async" />
+      <img class="cs-ba__img" src={light(before)} alt={beforeAlt} width={b?.width} height={b?.height} loading="lazy" decoding="async" />
       <div class="cs-ba__after">
-        <img class="cs-ba__img" src={after} alt={afterAlt} width={a?.width} height={a?.height} loading="lazy" decoding="async" />
+        <img class="cs-ba__img" src={light(after)} alt={afterAlt} width={a?.width} height={a?.height} loading="lazy" decoding="async" />
       </div>
       <span class="cs-ba__line" aria-hidden="true"><span class="cs-ba__knob"></span></span>
       <span class="cs-ba__tag cs-ba__tag--before" aria-hidden="true">Before</span>
@@ -46,20 +46,20 @@ const ratio = tallest ? `${tallest.width} / ${tallest.height}` : '16 / 10';
       <div class="cs-ba__item">
         <span class="cs-ba__label">Before</span>
         <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption="Before">
-          <img src={before} alt={beforeAlt} width={b?.width} height={b?.height} loading="lazy" decoding="async" />
+          <img src={light(before)} alt={beforeAlt} width={b?.width} height={b?.height} loading="lazy" decoding="async" />
         </button>
       </div>
       <div class="cs-ba__item">
         <span class="cs-ba__label">After</span>
         <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption="After">
-          <img src={after} alt={afterAlt} width={a?.width} height={a?.height} loading="lazy" decoding="async" />
+          <img src={light(after)} alt={afterAlt} width={a?.width} height={a?.height} loading="lazy" decoding="async" />
         </button>
       </div>
     </div>
   )}
   {single && (
     <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption={caption}>
-      <img src={single.src} alt={single.alt} width={single.size?.width} height={single.size?.height} loading="lazy" decoding="async" />
+      <img src={light(single.src)} alt={single.alt} width={single.size?.width} height={single.size?.height} loading="lazy" decoding="async" />
     </button>
   )}
   {caption && <figcaption class="cs-caption">{caption}</figcaption>}

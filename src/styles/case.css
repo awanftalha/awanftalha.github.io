@@ -57,7 +57,7 @@
   font-size: var(--fs-section);
   line-height: 1.1;
   color: var(--title-ghost);
-  scroll-margin-top: calc(var(--nav-h) + 24px);
+  scroll-margin-top: calc(var(--bar-h, 0px) + 32px);   /* on top of the nav's scroll-padding */
 }
 /* Headings inside Go deeper */
 .cs-deeper__body > h3 {
@@ -480,7 +480,7 @@
 .cs-deeper__time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cs-deeper__row:hover .cs-deeper__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
 .cs-deeper__body { padding: 24px 0 64px; }
-.cs-deeper { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.cs-deeper { scroll-margin-top: calc(var(--bar-h, 0px) + 16px); }
 @media (max-width: 767px) {
   .cs-deeper__row { grid-template-columns: 20px minmax(0, 1fr) auto; }
   .cs-deeper__icon { grid-row: 1; }

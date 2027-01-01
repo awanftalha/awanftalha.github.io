@@ -1,21 +1,21 @@
-/* Smooth scrolling for mouse wheels and trackpads (Lenis, from jsDelivr
-   like GSAP, imported as a module so it keeps its names to itself). Touch
-   keeps the phone's own scrolling. In-page links glide to their target.
-   Kept in step with ScrollTrigger when GSAP is here. Off for visitors who
-   ask for reduced motion. window.__lenis lets other scripts pause it (the
-   mobile menu, the lightbox). */
+/* Smooth scrolling for mouse wheels, trackpads and the keyboard (Lenis, served
+   from home/vendor). Touch keeps the phone's own scrolling. In-page links
+   glide to their target and stop clear of the nav (scroll-padding-top in
+   home.css). Kept in step with ScrollTrigger when GSAP is here. Off for
+   visitors who ask for reduced motion. window.__lenis lets other scripts
+   pause it (the mobile menu, the lightbox). */
 
-const LENIS = 'https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.mjs';
+import Lenis from '../vendor/lenis-1.3.32.min.mjs';
 
-export async function initSmoothScroll() {
+export function initSmoothScroll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  let Lenis;
-  try { ({ default: Lenis } = await import(LENIS)); } catch { return null; }   // offline: native scrolling
-  const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
   const gsap = window.gsap;
   const lenis = new Lenis({
-    lerp: 0.1,                 // how quickly it catches up: lower is floatier
-    anchors: { offset: -navH },
+    lerp: 0.085,               // how quickly it catches up: lower is floatier
+    smoothKeyboard: true,      // space, Page Up/Down, Home/End and the arrows glide too
+    allowNestedScroll: true,   // wide tables and the contents rail scroll on their own
+    stopInertiaOnNavigate: true,
+    anchors: true,
     autoRaf: !gsap,
   });
   if (gsap) {

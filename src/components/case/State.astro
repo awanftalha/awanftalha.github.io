@@ -1,6 +1,6 @@
 ---
 import Loop from './Loop.astro';
-import { isVideo, posterFor, dims, onDisk, warn } from '../../lib/media.js';
+import { isVideo, posterFor, dims, onDisk, warn, light } from '../../lib/media.js';
 
 interface Props { title: string; src?: string; alt: string }
 const { title, src, alt } = Astro.props;
@@ -13,7 +13,7 @@ if (src && !video && !onDisk(src)) warn(`State image not found: ${src}`);
     <Loop src={src} poster={posterFor(src, undefined)} alt={alt} posterAlt={alt} />
   ) : (
     <button class="cs-open" type="button" data-open data-cursor-text="Open" data-caption={title}>
-      <img src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+      <img src={light(src)} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
     </button>
   ))}
   <h3 class="cs-state__title">{title}</h3>

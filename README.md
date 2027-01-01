@@ -51,8 +51,10 @@ og/                   Share-card generator for assets/og/*.png (not deployed)
 
 ## Homepage (v3)
 
-- Libraries load from jsDelivr at pinned versions: GSAP 3.15.1 with CustomEase,
-  ScrollTrigger, SplitText and ScrambleTextPlugin (in `<head>`).
+- Libraries are served from `home/vendor/`, with the version in the file name: GSAP 3.15.1
+  with CustomEase, ScrollTrigger, SplitText and ScrambleTextPlugin, and Lenis 1.3.32 (smooth
+  scrolling on every page, `home/js/smooth.js`). To update one, add the new file under its
+  new name and change the links to it, because browsers keep these files for a year.
 - Every animation is skipped under `prefers-reduced-motion`, and if GSAP fails to load: the
   page then shows everything as is.
 - Behaviours start from data attributes: `data-scramble="load"`, `data-scramble-hover`,
@@ -72,6 +74,16 @@ og/                   Share-card generator for assets/og/*.png (not deployed)
 | Company logo SVGs (NGFT, Punjab Group, Decklaration, TenX, Toptal) | `.footer__logos`, use `currentColor` |
 | App icon tiles and gradient colours | the three `.pocket` cards (`--app-a`, `--app-b`) |
 | Version line date | footer, "v.3.0 · Updated …" (typed by hand) |
+
+## Speed
+
+- **Screens:** after adding or changing a PNG in `assets/work/` or `media/`, run
+  `node scripts/webp.mjs`. It makes a much smaller WebP beside it, which the case study
+  components serve instead.
+- **Caching** (`vercel.json`): fonts and libraries are kept for a year, pictures for a day. A
+  picture replaced under the same name can take a day to reach someone who has seen the old
+  one; give it a new name to show it at once.
+- **Page changes** cross-fade with CSS view transitions (`home.css`), where the browser has them.
 
 ## Showcases
 
