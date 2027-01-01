@@ -13,7 +13,7 @@ export async function playIntro() {
   const nav = document.querySelectorAll('.nav > *');
   const name = document.querySelector('[data-scramble="load"]');
   const intro = document.querySelector('[data-intro-lines]');
-  const more = document.querySelector('.hero__more');
+  const more = document.querySelectorAll('.hero__more, .hero__links');
   const media = document.querySelector('.hero__media');
 
   // Wait briefly for the fonts so lines split where they will stay.
@@ -52,7 +52,7 @@ export async function playIntro() {
       tl.fromTo(intro, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.25);
     }
   }
-  if (more) tl.fromTo(more, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.55);
+  if (more.length) tl.fromTo(more, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.55);
   return tl;
 }
 

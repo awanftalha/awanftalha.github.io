@@ -23,6 +23,7 @@
   --bg: #fbfbfb;
   --surface: #ffffff;
   --text: #1c1c1c;
+  --text-strong: #000000;   /* thin text over the hero's dots */
   --text-muted: #6b6b6b;
   --title-ghost: #929292;   /* lightest grey that clears 3:1 on --bg (brief: #CDCDCD, 1.5:1) */
   --chip: #ebebeb;
@@ -71,6 +72,7 @@
   --bg: #0d0d0d;
   --surface: #151515;
   --text: #ededed;
+  --text-strong: #ffffff;
   --text-muted: #8a8a8a;
   --title-ghost: #5f5f5f;   /* clears 3:1 on --bg (brief: #3A3A3A, 1.7:1) */
   --chip: #1f1f1f;

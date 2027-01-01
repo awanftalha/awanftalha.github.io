@@ -247,24 +247,37 @@ html.theme-switching *::after {
   transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgb(247 119 31 / 0.12), rgb(247 119 31 / 0.06) 50%, transparent);
 }
-.hero__text { max-width: 54rem; }
+.hero__text { width: 100%; max-width: 88vw; }
 .hero__title {
-  font-size: clamp(38px, min(4.6vw, 8.4svh), 92px);   /* 66 @1440 */
+  font-size: clamp(38px, min(5.5vw, 11svh), 120px);   /* 79 @1440: two lines, nearly the full width */
   line-height: 1;
   letter-spacing: var(--track-display);
   text-wrap: balance;
 }
 .hero__title > div { padding-bottom: 0.12em; margin-bottom: -0.12em; }   /* intro masks keep descenders */
 .hero__intro {
-  margin: 24px auto 0;
-  font-size: max(16px, 1.25vw);   /* 18 @1440 */
+  margin: 28px auto 0;
+  font-size: max(17px, 1.39vw);   /* 20 @1440 */
   line-height: 1.4;
-  max-width: 56ch;
+  max-width: 48em;
+  text-wrap: balance;
+  color: var(--text-strong);
+  -webkit-text-stroke: 0.4px;   /* General Sans 300 is thin over the dots; this thickens it */
 }
-.hero__open { margin-top: 16px; font-size: var(--fs-intro); font-weight: 600; }
-.hero__links { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; font-size: var(--fs-intro); }
+/* Bottom left corner of the first screen */
+.hero__links {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0 2px;
+  font-size: var(--fs-intro);
+}
 
 @media (max-width: 767px) {
+  .hero { padding-bottom: 72px; }
+  .hero__text { max-width: none; }
   .hero__orb { --orb-size: min(124vw, 74svh); }
 }
 
@@ -558,6 +571,7 @@ html:not(.gsap) .pocket.is-open .pocket__action svg { transform: rotate(45deg); 
 .motion .hero__title,
 .motion .hero__intro,
 .motion .hero__more,
+.motion .hero__links,
 .motion .hero__media { opacity: 0; }
 
 /* Cursor label */

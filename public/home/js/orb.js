@@ -66,7 +66,7 @@ void main() {
   // Quieter behind the words, full strength around them
   vec2 near = (ball + vec2(0., uText.z)) / uText.xy;
   near *= near;
-  ballA *= mix(.2, 1., smoothstep(.9, 1.2, sqrt(sqrt(dot(near, near)))));
+  ballA *= mix(.15, 1., smoothstep(.9, 1.2, sqrt(sqrt(dot(near, near)))));
 
   // Spread over the screen
   vec2 field = aGoal.xy * uView + ${CFG.drift.toFixed(1)} * vec2(
