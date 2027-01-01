@@ -214,67 +214,58 @@ html.theme-switching *::after {
 
 /* ---------------------------------------------------------------- Hero */
 
-/* Text on the left, the orb on the right, both centred in the first screen */
+/* Centred text, with the sphere of dots behind it. On scroll the dots spread
+   over the whole screen and stay behind the page (orb.js). */
 .hero {
   position: relative;
-  height: 100svh;
-  min-height: 560px;
+  min-height: max(100svh, 560px);
   display: grid;
-  grid-template-columns: minmax(0, 36rem) auto;   /* text, then the orb */
-  justify-content: center;                        /* the pair sits in the middle */
-  align-items: center;
-  column-gap: clamp(32px, 5vw, 96px);
-  padding: var(--nav-h) clamp(var(--gutter), 8vw, 160px) 0;
+  place-items: center;
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 24px;
+  text-align: center;
 }
-.hero__media {
-  grid-column: 2;
-  grid-row: 1;
-  width: max(240px, 23.6vw);       /* 340 @1440 */
-  aspect-ratio: 340 / 450;
-}
-/* The orb. --orb-size is the sphere itself; the canvas is 1.6x wider so
-   the glow can fade out. */
+/* Fixed to the screen and under everything. As tall as the screen gets, so a
+   phone's address bar sliding away doesn't resize it. */
 .hero__orb {
-  --orb-size: clamp(200px, 18vw, 300px);   /* 260 @1440 */
+  --orb-size: min(46vw, 74svh, 860px);   /* the sphere: 660 @1440x900 */
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__orb.is-still { position: absolute; overflow: visible; }   /* reduced motion: leaves with the hero */
+.hero__orb canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: calc(var(--orb-size) * 1.6);
-  max-width: 100%;
   aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(247 119 31 / 0.12), rgb(247 119 31 / 0.06) 50%, transparent);
 }
-.hero__orb canvas { display: block; width: 100%; height: 100%; }
-.hero__text {
-  grid-column: 1;
-  grid-row: 1;
-}
+.hero__text { max-width: 54rem; }
 .hero__title {
-  font-size: var(--fs-h1);
+  font-size: clamp(38px, min(4.6vw, 8.4svh), 92px);   /* 66 @1440 */
   line-height: 1;
   letter-spacing: var(--track-display);
-  max-width: 19ch;
   text-wrap: balance;
 }
 .hero__title > div { padding-bottom: 0.12em; margin-bottom: -0.12em; }   /* intro masks keep descenders */
 .hero__intro {
-  margin-top: 16px;
-  font-size: var(--fs-intro);
-  line-height: 1.3;
-  max-width: 44ch;
+  margin: 24px auto 0;
+  font-size: max(16px, 1.25vw);   /* 18 @1440 */
+  line-height: 1.4;
+  max-width: 56ch;
 }
-.hero__open { margin-top: 12px; color: var(--text-muted); }
-.hero__links { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
+.hero__open { margin-top: 16px; font-size: var(--fs-intro); font-weight: 600; }
+.hero__links { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; font-size: var(--fs-intro); }
 
 @media (max-width: 767px) {
-  .hero {
-    height: auto;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 40px;
-    padding: calc(var(--nav-h) + 24px) var(--gutter) 40px;
-  }
-  .hero__media { width: 70vw; margin-inline: auto; }
-  .hero__orb { --orb-size: 200px; width: calc(var(--orb-size) * 1.6); }
-  .hero__title { max-width: none; }
+  .hero__orb { --orb-size: min(124vw, 74svh); }
 }
 
 /* ---------------------------------------------------------------- Sections */

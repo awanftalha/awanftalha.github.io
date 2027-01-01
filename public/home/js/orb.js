@@ -1,268 +1,306 @@
-/* The hero orb: a sphere of orange dots that turns, breathes, and has
-   signal waves sweeping across it, like an AI at work. Plain canvas, no
-   libraries. Pauses when scrolled out of view; holds still for visitors
-   who ask for reduced motion. Size it with --orb-size in home.css. */
+/* The hero sphere: orange dots that turn, breathe, and have signal waves
+   sweeping across them, behind the hero text. As the visitor scrolls, the
+   dots leave the sphere and spread over the whole screen, where they stay
+   behind the page as a quiet background. Scrolling back to the top gathers
+   them again. Nothing here reacts to the cursor.
+
+   Drawn with WebGL (no libraries): the graphics card moves every dot, so it
+   costs next to nothing while the page scrolls. Without WebGL the page just
+   has no dots. Visitors who ask for reduced motion get a still sphere that
+   scrolls away with the hero. Its size is --orb-size in home.css. */
+
+const CFG = {
+  rotateSpeed: 0.55,   // radians per second (it speeds up and eases off around this)
+  tilt: 0.38,          // how far the top leans towards you, so the bands curve
+  perspective: 4,      // camera distance in sphere radii; smaller = stronger depth
+  pulseEvery: 1.6,     // seconds between signal waves sweeping across
+  spreadOver: 0.8,     // screens of scrolling it takes to spread out completely
+  follow: 4.5,         // how quickly the dots catch up with the scroll; lower is softer
+  stagger: 0.3,        // how much later the middle of the sphere leaves than its edge
+  drift: 12,           // pixels each dot wanders once spread out
+  areaPerDot: 950,     // square pixels of screen per spread dot; small screens show fewer
+};
+const TAU = Math.PI * 2;
+const SECTORS = 36;
+
+const VERT = `
+attribute vec3 aPos;      // on the unit sphere
+attribute vec4 aRand;     // tint, size, phase, speed
+attribute vec4 aGoal;     // x and y on screen (-0.5 to 0.5), delay, 0..1 for thinning
+uniform vec2 uView;       // screen, CSS pixels
+uniform vec2 uCentre;     // middle of the sphere, CSS pixels
+uniform vec3 uText;       // half the text block, and how far it has risen off the middle
+uniform vec3 uFronts;     // where the three waves are
+uniform vec2 uSpin, uTilt;
+uniform float uR, uDot, uDpr, uTime, uSpread, uKeep;
+varying vec4 vColour;
+varying float vSize;
+
+const float D = ${CFG.perspective.toFixed(1)};
+const vec3 ORANGE = vec3(244., 116., 28.) / 255.;
+const vec3 PEACH = vec3(255., 192., 152.) / 255.;
+const vec3 SPARK = vec3(255., 166., 92.) / 255.;
+
+float pulse(float d) { return exp(-d * d / 0.0289); }
+
+void main() {
+  // Spin around the vertical axis, then lean the top towards the viewer
+  float x = aPos.x * uSpin.x + aPos.z * uSpin.y;
+  float z0 = -aPos.x * uSpin.y + aPos.z * uSpin.x;
+  vec3 q = vec3(x, aPos.y * uTilt.x + z0 * uTilt.y, -aPos.y * uTilt.y + z0 * uTilt.x);
+
+  // How strongly the passing waves catch this dot
+  float wave = pulse(dot(q, vec3(.3508, -.9021, .2506)) - uFronts.x)
+             + pulse(dot(q, vec3(-.8072, .2018, .5549)) - uFronts.y)
+             + pulse(dot(q, vec3(.5937, .5442, -.5937)) - uFronts.z);
+  wave = min(1., wave * .85);
+  float shimmer = sin(uTime * (1.2 + 1.4 * aRand.w) + aRand.z);
+
+  // On the sphere
+  vec3 s = q * (1. + .025 * sin(uTime * 2.6)) * (1. + .012 * shimmer + .03 * wave);
+  float depth = clamp((s.z + 1.) * .5, 0., 1.);
+  float scale = D / (D - s.z) * sqrt(D * D - 1.) / D;
+  vec2 ball = s.xy * scale * uR;
+  float ballR = uDot * (.34 + .66 * pow(depth, 1.3)) * (.8 + .4 * aRand.y) * (1. + .6 * wave);
+  float ballA = clamp((.1 + .9 * pow(depth, 1.8)) * (1. + .6 * wave) + .08 * shimmer * depth, 0., 1.);
+  // Quieter behind the words, full strength around them
+  vec2 near = (ball + vec2(0., uText.z)) / uText.xy;
+  near *= near;
+  ballA *= mix(.2, 1., smoothstep(.9, 1.2, sqrt(sqrt(dot(near, near)))));
+
+  // Spread over the screen
+  vec2 field = aGoal.xy * uView + ${CFG.drift.toFixed(1)} * vec2(
+    sin(uTime * (.14 + .16 * aRand.w) + aRand.z),
+    cos(uTime * (.12 + .15 * aRand.x) + aRand.z * 1.7));
+  float fieldR = .8 + 1.3 * aRand.y * aRand.y;
+  float fieldA = (.2 + .26 * aRand.x + .1 * shimmer) * smoothstep(0., .08, uKeep - aGoal.w);
+
+  // From one to the other, each dot in its own time and on a slight curve
+  float e = clamp((uSpread - aGoal.z) / (1. - ${CFG.stagger.toFixed(2)}), 0., 1.);
+  e = e * e * e * (e * (e * 6. - 15.) + 10.);
+  vec2 from = uCentre + ball, to = uView * .5 + field;
+  vec2 way = to - from;
+  vec2 at = from + way * e + vec2(-way.y, way.x) * .1 * sin(e * 3.14159);
+
+  float r = mix(ballR, fieldR, e);
+  float tint = clamp(mix(depth * 1.15 - .05, .55, e) + (aRand.x - .5) * .35, 0., 1.);
+  vec3 c = mix(mix(PEACH, ORANGE, tint), SPARK, wave * (.4 + .6 * depth) * (1. - e));
+  vColour = vec4(c, mix(ballA, fieldA, e));
+  vSize = r * 2. * uDpr + 1.5;
+  gl_PointSize = vSize;
+  gl_Position = vec4(at.x / uView.x * 2. - 1., 1. - at.y / uView.y * 2., 0., 1.);
+}`;
+
+const FRAG = `
+precision mediump float;
+varying vec4 vColour;
+varying float vSize;
+void main() {
+  float d = length(gl_PointCoord - .5) * vSize;
+  float a = vColour.a * clamp(vSize * .5 - d, 0., 1.);
+  gl_FragColor = vec4(vColour.rgb * a, a);
+}`;
+
+/* Seeded random numbers: the sphere is built the same way every time. */
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* Indices 0..n-1 in an order that walks round the middle sector by sector,
+   and outwards within each. Two sets of points put in this order pair up so
+   that every dot travels outwards, and none cross the middle. */
+function radialOrder(n, x, y) {
+  const angle = new Float32Array(n), dist = new Float32Array(n);
+  for (let i = 0; i < n; i++) { angle[i] = Math.atan2(y[i], x[i]); dist[i] = Math.hypot(x[i], y[i]); }
+  const all = Array.from({ length: n }, (_, i) => i).sort((a, b) => angle[a] - angle[b]);
+  const out = [];
+  for (let s = 0; s < SECTORS; s++) {
+    out.push(...all.slice(Math.round((s * n) / SECTORS), Math.round(((s + 1) * n) / SECTORS)).sort((a, b) => dist[a] - dist[b]));
+  }
+  return { order: out, dist };
+}
 
 export function initOrb() {
   const wrap = document.querySelector('[data-orb]');
   const canvas = wrap && wrap.querySelector('canvas');
-  const ctx = canvas && canvas.getContext('2d');
-  if (!ctx) return;
+  const text = document.querySelector('.hero__text');
+  const glow = wrap && wrap.querySelector('.hero__glow');
+  const intro = document.querySelector('.hero__intro');
+  const gl = canvas && canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+  if (!gl || !glow || !text || !intro) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) wrap.classList.add('is-still');
 
-  // ---------------------------------------------------------------------
-  // Settings
-  // ---------------------------------------------------------------------
-  const CFG = {
-    rotateSpeed: 0.55,   // radians per second (it speeds up and eases off around this)
-    tilt: 0.38,          // how far the top leans towards you, so the bands curve
-    perspective: 4,      // camera distance in orb radii; smaller = stronger depth
-    bands: 26,           // latitude bands
-    perBand: 56,         // dots on the widest band
-    pulseEvery: 1.6,     // seconds between signal waves sweeping across the orb
-    pulseWidth: 0.17,    // how thick each wave is
-    pulseLift: 0.07,     // how far a wave lifts dots off the surface
-    breathe: 0.025,      // how much the whole orb swells and settles
-  };
-
-  const ORANGE = [244, 116, 28];
-  const PEACH  = [255, 192, 152];
-  const SPARK  = [255, 166, 92];    // colour of dots caught in a wave
-
-  // ---------------------------------------------------------------------
-  // Helpers
-  // ---------------------------------------------------------------------
-  const TAU = Math.PI * 2;
-  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  // Seeded random numbers: the orb is built the same way every time and
-  // nothing is ever regenerated while it runs.
-  function mulberry32(a) {
-    return () => {
-      a |= 0; a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  // --------------------------------------------------------------- Dots
+  const small = window.innerWidth < 768;
+  const bands = small ? 28 : 38, perBand = small ? 60 : 82;
   const rand = mulberry32(20261112);
-
-  // ---------------------------------------------------------------------
-  // Particles, in latitude bands on a sphere. Fixed at start-up.
-  // ---------------------------------------------------------------------
-  // A smaller orb (phones) gets fewer dots: same look, about 40% less work.
-  if (wrap.clientWidth < 400) { CFG.bands = 22; CFG.perBand = 44; }
-  const P = [];
-  for (let b = 0; b < CFG.bands; b++) {
-    const lat = -Math.PI / 2 + ((b + 0.5) / CFG.bands) * Math.PI;
+  const pos = [], rnd = [];
+  for (let b = 0; b < bands; b++) {
+    const lat = -Math.PI / 2 + ((b + 0.5) / bands) * Math.PI;
     const ring = Math.cos(lat);
-    const n = Math.max(3, Math.round(CFG.perBand * ring));
-    const offset = b * 2.39996; // golden angle, so bands don't line up
+    const n = Math.max(3, Math.round(perBand * ring));
     for (let k = 0; k < n; k++) {
-      const lon = offset + (k / n) * TAU;
-      P.push({
-        x: ring * Math.cos(lon), y: -Math.sin(lat), z: ring * Math.sin(lon),
-        tint: rand(), sizeVar: 0.8 + 0.4 * rand(),
-        phase: rand() * TAU, freq: 1.2 + 1.4 * rand(),
-      });
+      const lon = b * 2.39996 + (k / n) * TAU;   // golden angle, so bands don't line up
+      pos.push(ring * Math.cos(lon), -Math.sin(lat), ring * Math.sin(lon));
+      rnd.push(rand(), rand(), rand() * TAU, rand());
     }
   }
-  const N = P.length;
-  const ix = new Float32Array(N), iy = new Float32Array(N), ir = new Float32Array(N);
-  const ia = new Float32Array(N), ik = new Float32Array(N);
-  const icol = new Uint16Array(N);
-  const order = Array.from({ length: N }, (_, i) => i);
-  // Dot colours, worked out once: 17 steps from peach to orange, each in 9
-  // steps towards the wave colour. Each frame just picks one (no new strings).
-  const CT = 16, HOT = 8;
-  const PALETTE = [];
-  for (let c = 0; c <= CT; c++) {
-    for (let h = 0; h <= HOT; h++) {
-      const ct = c / CT, hot = h / HOT;
-      const rgb = [0, 1, 2].map((k) => Math.round(lerp(lerp(PEACH[k], ORANGE[k], ct), SPARK[k], hot)));
-      PALETTE.push(`rgb(${rgb[0]},${rgb[1]},${rgb[2]})`);
+  const N = pos.length / 3;
+  // Places on the screen, evenly scattered (the R2 sequence), a little past its edges
+  const gx = new Float32Array(N), gy = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    gx[i] = (((i + 1) * 0.7548776662) % 1 - 0.5) * 1.04;
+    gy[i] = (((i + 1) * 0.5698402910) % 1 - 0.5) * 1.04;
+  }
+  const places = radialOrder(N, gx, gy).order;
+  const goal = new Float32Array(N * 4);
+
+  // --------------------------------------------------------------- WebGL
+  let U = null, goalBuffer = null;
+  function setup() {
+    const program = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      gl.attachShader(program, sh);
     }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+    gl.useProgram(program);
+    const attribute = (name, size, data, usage) => {
+      const buffer = gl.createBuffer(), at = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0);
+      return buffer;
+    };
+    attribute('aPos', 3, new Float32Array(pos), gl.STATIC_DRAW);
+    attribute('aRand', 4, new Float32Array(rnd), gl.STATIC_DRAW);
+    goalBuffer = attribute('aGoal', 4, goal, gl.DYNAMIC_DRAW);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    U = new Proxy({}, { get: (seen, name) => (seen[name] ??= gl.getUniformLocation(program, name)) });
+    return true;
   }
 
-  // Signal waves: each sweeps across the orb along its own direction.
-  // Directions are in view space, so the waves read as activity on the
-  // orb rather than spinning with it.
-  const waves = [
-    { axis: [0.35, -0.9, 0.25], offset: 0.0 },
-    { axis: [-0.8, 0.2, 0.55], offset: 0.5 },
-    { axis: [0.6, 0.55, -0.6], offset: 0.25 },
-  ].map((w) => {
-    const l = Math.hypot(...w.axis);
-    return { axis: w.axis.map((c) => c / l), offset: w.offset };
-  });
-
-  // ---------------------------------------------------------------------
-  // Size and high-DPI
-  // ---------------------------------------------------------------------
-  let dpr = 1, R = 0;
-  function resize() {
-    const w = canvas.clientWidth;
-    if (!w) return;
+  // ------------------------------------------------------------- Layout
+  let W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0, tw = 1, th = 1;
+  function measure() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    W = w; H = h;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    R = w / 3.2;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(w * dpr);
-    render();
+    const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    // The sphere sits exactly behind the text
+    const box = text.getBoundingClientRect();
+    cx = box.left + box.width / 2;
+    cy = box.top + box.height / 2 + window.scrollY;
+    tw = intro.offsetWidth / 2; th = box.height / 2;
+    R = glow.offsetWidth / 2 / 1.6;   // the glow is 1.6x the sphere (home.css)
+    glow.style.left = `${cx}px`;
+    glow.style.top = `${cy}px`;
+    draw();
   }
 
-  // ---------------------------------------------------------------------
-  // Motion
-  // ---------------------------------------------------------------------
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let time = 0, rotY = 0.6;
+  // ------------------------------------------------------------- Motion
+  let time = 0, rotY = 0.6, spread = 0, paired = false;
+  const lean = () => CFG.tilt + 0.06 * Math.sin(time * 0.7);
 
-  // The cursor parts the dots: they slide away from it and leave a small
-  // empty space. As the orb turns, fresh dots flow into that space and part
-  // too, so the gap follows the cursor across the turning surface.
-  const hole = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    hole.tx = e.clientX - r.left - r.width / 2;
-    hole.ty = e.clientY - r.top - r.height / 2;
-    if (!hole.want) { hole.x = hole.tx; hole.y = hole.ty; }   // appear where the cursor is
-    hole.want = 1;
-  });
-  canvas.addEventListener('pointerleave', () => { hole.want = 0; });
+  // Give every dot its place on the screen, from where it is on the sphere now
+  function pair() {
+    const c = Math.cos(rotY), s = Math.sin(rotY), ct = Math.cos(lean()), st = Math.sin(lean());
+    const x = new Float32Array(N), y = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const px = pos[i * 3], py = pos[i * 3 + 1], pz = pos[i * 3 + 2];
+      const z0 = -px * s + pz * c;
+      const k = CFG.perspective / (CFG.perspective + py * st - z0 * ct);
+      x[i] = (px * c + pz * s) * k;
+      y[i] = (py * ct + z0 * st) * k;
+    }
+    const { order, dist } = radialOrder(N, x, y);
+    for (let n = 0; n < N; n++) {
+      const i = order[n], g = places[n];
+      goal[i * 4] = gx[g];
+      goal[i * 4 + 1] = gy[g];
+      goal[i * 4 + 2] = CFG.stagger * Math.min(1, Math.max(0, 1 - dist[i]) * 0.75 + rnd[i * 4 + 3] * 0.25);
+      goal[i * 4 + 3] = (g * 0.618034) % 1;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, goalBuffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, goal);
+    paired = true;
+  }
 
   function update(dt) {
     time += dt;
-    // Ease the gap after the cursor and in/out, so nothing snaps
-    const follow = 1 - Math.exp(-dt * 16), fade = 1 - Math.exp(-dt * (hole.want ? 7 : 4));
-    hole.x += (hole.tx - hole.x) * follow;
-    hole.y += (hole.ty - hole.y) * follow;
-    hole.on += (hole.want - hole.on) * fade;
-    // Spins faster and eases off in a slow rhythm, like it's working
-    // through something.
+    const want = Math.min(1, Math.max(0, window.scrollY / (H * CFG.spreadOver)));
+    spread += (want - spread) * (1 - Math.exp(-dt * CFG.follow));
+    if (Math.abs(want - spread) < 0.0005) spread = want;
+    if (spread === 0) paired = false; else if (!paired) pair();
+    // Spins faster and eases off in a slow rhythm, like it's working through
+    // something, and comes to rest as the dots leave
     const surge = 1 + 0.45 * Math.sin(time * 0.9) + 0.2 * Math.sin(time * 2.3 + 1);
-    rotY += CFG.rotateSpeed * surge * dt;
+    rotY += CFG.rotateSpeed * surge * dt * (1 - spread);
   }
 
-  // ---------------------------------------------------------------------
-  // Drawing
-  // ---------------------------------------------------------------------
-  function render() {
-    if (!R) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(dpr, 0, 0, dpr, canvas.width / 2, canvas.height / 2);
-
-    const breathe = 1 + CFG.breathe * Math.sin(time * 2.6);
-
-    // Wave fronts: each travels from one side of the orb to the other, then
-    // waits a beat off the far side before coming round again.
-    const fronts = waves.map((w) => -1.4 + (((time / CFG.pulseEvery + w.offset) % 1) * 3.4));
-
-    // Ambient glow, pulsing gently with the activity
-    const ga = 0.17 + 0.05 * Math.sin(time * 2.6);
-    const g = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 1.58);
-    g.addColorStop(0, `rgba(247,119,31,${ga})`);
-    g.addColorStop(0.45, `rgba(247,119,31,${ga * 0.4})`);
-    g.addColorStop(1, 'rgba(247,119,31,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(-R * 1.6, -R * 1.6, R * 3.2, R * 3.2);
-
-    const cy = Math.cos(rotY), sy = Math.sin(rotY);
-    const tl = CFG.tilt + 0.06 * Math.sin(time * 0.7);
-    const cx = Math.cos(tl), sx = Math.sin(tl);
-    const D = CFG.perspective, K = Math.sqrt(D * D - 1) / D;
-    const w2 = CFG.pulseWidth * CFG.pulseWidth;
-    const holeR = R * 0.22, holeReach = holeR * 1.9;
-
-    for (let i = 0; i < N; i++) {
-      const p = P[i];
-      // spin around the vertical axis, then lean the top towards the viewer
-      const x1 = p.x * cy + p.z * sy;
-      const z1 = -p.x * sy + p.z * cy;
-      const y2 = p.y * cx + z1 * sx;
-      const z2 = -p.y * sx + z1 * cx;
-
-      // How strongly the passing waves catch this dot
-      let wave = 0;
-      for (let w = 0; w < waves.length; w++) {
-        const a = waves[w].axis;
-        const d = x1 * a[0] + y2 * a[1] + z2 * a[2] - fronts[w];
-        wave += Math.exp(-(d * d) / w2);
-      }
-      wave = clamp01(wave * 0.85);
-
-      // Lift off the surface: breathing, a little shimmer per dot, and the waves
-      const shimmer = Math.sin(time * p.freq + p.phase);
-      const lift = breathe * (1 + 0.012 * shimmer + CFG.pulseLift * wave);
-      const X = x1 * lift, Y = y2 * lift, Z = z2 * lift;
-
-      const s = (D / (D - Z)) * K;
-      const depth = clamp01((Z + 1) / 2);
-
-      const r = (0.006 + 0.012 * Math.pow(depth, 1.3)) * p.sizeVar * (1 + 0.7 * wave);
-      const a = clamp01((0.1 + 0.9 * Math.pow(depth, 1.8)) * (1 + 0.6 * wave) + 0.08 * shimmer * depth);
-      const ct = clamp01(depth * 1.15 - 0.05 + (p.tint - 0.5) * 0.35);
-      const hot = clamp01(wave * (0.4 + 0.6 * depth));
-
-      let sxp = X * s * R, syp = Y * s * R;
-      if (hole.on > 0.001) {
-        // Push away from the cursor, hardest at its centre
-        let dx = sxp - hole.x, dy = syp - hole.y;
-        let d = Math.hypot(dx, dy);
-        if (d < holeReach) {
-          if (d < 0.5) { dx = sxp || 1; dy = syp; d = Math.hypot(dx, dy); }
-          const k = 1 - d / holeReach;
-          const push = holeR * Math.pow(k, 1.4) * hole.on;
-          sxp += (dx / d) * push;
-          syp += (dy / d) * push;
-        }
-      }
-      ix[i] = sxp; iy[i] = syp; ir[i] = r * R; ia[i] = a; ik[i] = Z;
-      icol[i] = Math.round(ct * CT) * (HOT + 1) + Math.round(hot * HOT);
-    }
-
-    // Back to front. The order barely changes between frames, so an
-    // insertion sort on last frame's order is close to free.
-    for (let n = 1; n < N; n++) {
-      const v = order[n], key = ik[v];
-      let m = n - 1;
-      while (m >= 0 && ik[order[m]] > key) { order[m + 1] = order[m]; m--; }
-      order[m + 1] = v;
-    }
-    for (let n = 0; n < N; n++) {
-      const i = order[n];
-      if (ia[i] < 0.004) continue;
-      ctx.globalAlpha = ia[i];
-      ctx.fillStyle = PALETTE[icol[i]];
-      ctx.beginPath();
-      ctx.arc(ix[i], iy[i], ir[i], 0, TAU);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+  function draw() {
+    if (!U || !R) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.uView, W, H);
+    // The sphere rises with the text, at half its pace
+    const rise = still ? 0 : Math.min(window.scrollY, H) * 0.5;
+    gl.uniform2f(U.uCentre, cx, cy - rise);
+    gl.uniform3f(U.uText, tw, th, rise);
+    // Each wave crosses the sphere, then waits a beat off the far side
+    const front = (offset) => -1.4 + ((time / CFG.pulseEvery + offset) % 1) * 3.4;
+    gl.uniform3f(U.uFronts, front(0), front(0.5), front(0.25));
+    gl.uniform2f(U.uSpin, Math.cos(rotY), Math.sin(rotY));
+    gl.uniform2f(U.uTilt, Math.cos(lean()), Math.sin(lean()));
+    gl.uniform1f(U.uR, R);
+    gl.uniform1f(U.uDot, Math.max(1.9, R * 0.0115));
+    gl.uniform1f(U.uDpr, dpr);
+    gl.uniform1f(U.uTime, time);
+    gl.uniform1f(U.uSpread, spread);
+    gl.uniform1f(U.uKeep, Math.min(1.1, (W * H) / (N * CFG.areaPerDot)));
+    gl.drawArrays(gl.POINTS, 0, N);
+    if (still) return;
+    glow.style.opacity = Math.max(0, 1 - spread * 1.8) * (0.85 + 0.15 * Math.sin(time * 2.6));
+    glow.style.transform = `translate(-50%, -50%) translateY(${-rise}px)`;
   }
 
-  // ---------------------------------------------------------------------
-  // Loop: runs only while the orb is on screen
-  // ---------------------------------------------------------------------
-  let raf = 0, last = 0;
+  // --------------------------------------------------------------- Loop
+  // Once the dots are spread they only drift, so half the frames are enough.
+  let last = 0;
   function frame(now) {
+    requestAnimationFrame(frame);
+    if (spread === 1 && now - last < 30 && window.scrollY > H * CFG.spreadOver) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    if ((window.devicePixelRatio || 1) !== dpr && dpr < 2.5) resize();
+    if (!U) return;
     update(dt);
-    render();
-    raf = requestAnimationFrame(frame);
+    draw();
   }
+
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); U = null; });
+  canvas.addEventListener('webglcontextrestored', () => { setup(); draw(); });
+  if (!setup()) return;
+  const ro = new ResizeObserver(measure);
+  ro.observe(canvas);
+  ro.observe(text);
+  measure();
+  if (still) return;
   // The first frame is drawn straight away; the motion starts once the page
-  // has finished loading and the browser is idle, so it never competes with
-  // the page appearing.
-  let ready = false, visible = false;
-  function start() { if (ready && visible && !raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
-  const go = () => { ready = true; start(); };
+  // has loaded and the browser is idle, so it never competes with it appearing.
+  const go = () => requestAnimationFrame(frame);
   const begin = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
-
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; visible ? start() : stop(); }).observe(wrap);
-  resize();
 }

@@ -60,6 +60,9 @@ og/                   Share-card generator for assets/og/*.png (not deployed)
 - Behaviours start from data attributes: `data-scramble="load"`, `data-scramble-hover`,
   `data-scramble="loop" data-scramble-words="a|b|c"`, `data-cursor-text`, `data-pocket`,
   `data-reveal`, `data-cover`, `data-orb`.
+- **Hero sphere:** `home/js/orb.js`, drawn with WebGL on one canvas fixed behind the whole page.
+  Scrolling spreads its dots over the screen, scrolling back gathers them; it ignores the
+  cursor. Settings are at the top of the file; the size is `--orb-size` in `home.css`.
 - Anchors the case studies link back to: `#work`, `#approach`, `#about` (the footer) and
   `#contact` (the CTA). `#apps` and `#testimonials` also exist.
 - **Covers:** each project's cover is a coded scene in `home/css/covers.css`, played by
