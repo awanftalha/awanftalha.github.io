@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Berth cover</title>
+<style>
+  /* Berth's late truck flow, from the Figma file: check-in at the gate, the yard
+     list, the text to the driver, then door 07 filling up. Same frame, camera and
+     messages as home/covers/hx-insight.html. */
+  @font-face { font-family: "Geist"; src: url("/home/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: "Geist Mono"; src: url("/home/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  :root {
+    --ink: #161615; --ink-2: #565652; --line: #e4e4e1; --control: #8c8c87; --canvas: #f8f8f7; --subtle: #f1f1ef;
+    --orange: #ff6a1c; --orange-edge: #c2410c;
+    --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #dededa; }
+  html.embed, html.embed body { background: transparent; }
+  body { font: 400 14px/20px var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+  .stage { position: relative; flex: none; width: 960px; height: 540px; overflow: hidden; border-radius: 4px; background: #e9e9e6; }
+  .scene { position: absolute; left: 0; top: 0; width: 2400px; height: 800px; transform-origin: 0 0; }
+  .m { font-family: var(--mono); }
+  b { font-weight: 500; }
+  .card { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .tag { display: inline-block; padding: 2px 6px; border-radius: 2px; font: 500 12px/16px var(--sans); background: #fff8e6; color: #8a5a00; }
+  .tag.g { background: var(--subtle); color: var(--ink-2); }
+  .plate { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; font: 500 12px/20px var(--mono); background: #fff; }
+  .plate i { font-style: normal; padding: 0 6px; background: var(--subtle); color: var(--ink-2); }
+  .plate span { padding: 0 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 4px; background: var(--orange); box-shadow: inset 0 -3px 0 var(--orange-edge); font: 500 16px/1 var(--sans); white-space: nowrap; }
+  .btn.is-hover { background: #ff8443; }
+  .btn.is-down { box-shadow: inset 0 -1px 0 var(--orange-edge); transform: translateY(2px); }
+
+  /* Gate */
+  #gate { left: 0; top: 130px; width: 660px; padding: 32px; background: var(--canvas); }
+  #gate h2 { margin: 0; font: 600 32px/40px var(--sans); letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+  #gate .tag { letter-spacing: 0; font-size: 14px; line-height: 20px; padding: 2px 8px; }
+  #gate .ids { display: flex; align-items: center; gap: 8px; margin: 10px 0 24px; color: var(--ink-2); }
+  #gate .ids .plate { color: var(--ink); }
+  .say { display: grid; grid-template-columns: 20px 1fr; gap: 0 12px; padding: 16px; border-radius: 4px; background: var(--subtle); margin-bottom: 24px; }
+  .say small { font-size: 14px; color: var(--ink-2); }
+  .say p { margin: 4px 0 0; grid-column: 2; font-size: 17px; line-height: 26px; }
+  .say p span { opacity: 0.14; }
+  .split { padding: 0; }
+  .split span { padding: 0 20px; }
+  .split i { display: grid; place-items: center; width: 48px; height: 48px; border-left: 1px solid var(--orange-edge); }
+
+  /* Yard list */
+  #yard { left: 920px; top: 140px; width: 348px; height: 420px; padding: 22px 20px; overflow: hidden; }
+  #yard h3 { margin: 0; font: 600 16px/24px var(--sans); }
+  #yard h3 + p { margin: 0; color: var(--ink-2); }
+  .q { position: absolute; left: 20px; width: 306px; padding: 14px 16px; }
+  .q .r { display: flex; align-items: center; gap: 10px; }
+  .q .r .m:last-child { margin-left: auto; font-weight: 500; }
+  .q .n { color: var(--ink-2); }
+  .q .p { display: flex; align-items: center; gap: 8px; margin: 6px 0 0 18px; font-size: 12px; color: var(--ink-2); }
+  .q .p .plate { color: var(--ink); }
+  .q.line { border-bottom: 1px solid var(--line); }
+  #fern { top: 84px; height: 176px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+  #fern p { margin: 14px 0 14px; color: var(--ink-2); }
+  #fern .btn { width: 100%; height: 42px; font-size: 14px; }
+  #done { top: 84px; height: 82px; border-radius: 4px; background: #ecf8f0; display: flex; gap: 12px; }
+  #done small { display: block; font-size: 14px; color: var(--ink-2); }
+
+  /* Text to the driver */
+  #sms { left: 940px; top: 404px; width: 308px; padding: 16px; box-shadow: 0 18px 40px -18px rgb(22 22 21 / 0.45); transform-origin: 20% 100%; }
+  #sms .from { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+  #sms .from i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--subtle); font: 500 12px/1 var(--mono); color: var(--ink); }
+  #sms .from .m { margin-left: auto; }
+  #sms p { margin: 10px 0 0; padding: 10px 12px; border-radius: 4px; background: var(--subtle); font-size: 15px; line-height: 22px; }
+
+  /* Door board */
+  #board { position: absolute; left: 1326px; top: 60px; display: grid; grid-template-columns: repeat(6, 164px); gap: 12px; }
+  .tile { position: relative; width: 164px; height: 152px; padding: 11px; border-radius: 4px; background: #fff; border: 1px solid var(--line); }
+  .tile .t { display: flex; justify-content: space-between; align-items: center; height: 28px; font: 500 20px/28px var(--mono); color: var(--ink-2); }
+  .tile .t span { font: 400 12px/16px var(--sans); }
+  .tile svg { display: block; margin: 12px 0 11px; width: 140px; height: 41px; }
+  .tile b { display: block; height: 20px; white-space: nowrap; }
+  .tile small { display: block; font: 400 12px/16px var(--mono); color: var(--ink-2); white-space: nowrap; }
+  .tile.free, .tile.closed { background: var(--canvas); }
+  .tile.free b, .tile.closed b { color: var(--ink-2); font-weight: 400; }
+  .tile.pick { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), inset 0 -5px 0 var(--orange); }
+  .tile.pick .t, .tile.late .t, .tile.over .t { color: var(--ink); }
+  .tile.late .t span { padding: 2px 6px; margin-right: -5px; border-radius: 2px; background: #fff8e6; color: #8a5a00; }
+  .tile.over { background: #fdeeec; border-color: #d92d20; }
+  .tile.over .t span, .tile.over small { color: #b42318; }
+  .tile.done .t span { color: #12703b; }
+
+  /* The clock sits on top of the frame, like the timer on NGFT OPS */
+  .clock { position: absolute; right: 32px; bottom: 30px; width: 232px; padding: 14px 18px 16px; border-radius: 4px; background: var(--ink); color: #fff; z-index: 12; transform-origin: 100% 100%; }
+  .clock span { display: block; font-size: 16px; line-height: 22px; color: #c9c9c5; white-space: nowrap; }
+  .clock b { display: block; margin-top: 2px; font: 500 46px/48px var(--mono); letter-spacing: -0.04em; }
+
+  .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; transform-origin: 0 0; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); z-index: 10; }
+  .ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 6px; background: rgb(22 22 21 / 0.22); opacity: 0; z-index: 9; }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage" role="img" aria-label="Animation: a late truck is checked in at the gate, sent to door 07 and unloaded in Berth">
+    <div class="scene" id="scene">
+      <section class="card" id="gate">
+        <h2>Fernhill <span class="tag">No-show</span></h2>
+        <div class="ids"><span class="plate"><i>TRL</i><span>48213</span></span><span class="plate"><i>PO</i><span>4500128841</span></span>Slot <span class="m" style="margin:0 -4px 0 -4px">11:30,</span> now 2 h 56 min late</div>
+        <div class="say"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#161615" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 12.5C17.5 12.942 17.3244 13.366 17.0118 13.6785C16.6993 13.9911 16.2754 14.1667 15.8333 14.1667H5.83333L2.5 17.5V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H15.8333C16.2754 2.5 16.6993 2.67559 17.0118 2.98816C17.3244 3.30072 17.5 3.72464 17.5 4.16667V12.5Z"/></svg><small>Tell the driver</small><p id="quote"></p></div>
+        <span class="btn split" id="reopen"><span>Reopen and check in</span><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#161615" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.16666 9.99996H15.8333M9.99999 15.8333L15.8333 9.99996L9.99999 4.16663"/></svg></i></span>
+      </section>
+
+      <section class="card" id="yard">
+        <h3>Waiting in the yard</h3><p>Next door that fits goes to the top truck.</p>
+        <div class="q line" id="q2"><div class="r"><span class="n m">1</span><b>Coastal</b><span class="tag g">Walk-in</span><span class="m">21 min</span></div><div class="p"><span class="plate"><i>TRL</i><span>90177</span></span>Cold door</div></div>
+        <div class="q line" id="q3"><div class="r"><span class="n m">2</span><b>Ostra</b><span class="tag g">Walk-in</span><span class="m">9 min</span></div><div class="p"><span class="plate"><i>TRL</i><span>33640</span></span>Cold door</div></div>
+        <div class="q" id="fern"><div class="r"><span class="n m">1</span><b>Fernhill</b><span class="tag">Late</span><span class="m">6 min</span></div><div class="p"><span class="plate"><i>TRL</i><span>48213</span></span><span>Slot <span class="m">11:30</span></span></div><p>Door <span class="m">07</span> is free and fits.</p><span class="btn" id="send">Send to door&nbsp;<span class="m">07</span></span></div>
+        <div class="q" id="done"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#161615" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 4 4 9-9.5"/></svg><div><b>Fernhill is going to door <span class="m">07</span></b><small>The driver was texted at <span class="m">14:32</span>.</small></div></div>
+      </section>
+
+      <div id="board"></div>
+      <section class="card" id="sms"><div class="from"><i>B</i>Berth, Riverside DC<span class="m">14:32</span></div><p>Go to door <span class="m">07</span>. Turn left after the gate and follow the blue line.</p></section>
+
+      <span class="ripple" id="ripple"></span>
+      <svg class="cursor" id="cursor" viewBox="0 0 26 26"><path d="M4.3 2.7 21 10.6l-7.2 2.2-3.2 7z" fill="#161615" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="clock" id="clock"><span id="what"></span><b id="time"></b></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  // ------------------------------------------------------------------ Board
+  // [state, name, line, minutes used, minutes planned, tag]. First the board at
+  // 14:32, then how it looks once Fernhill is unloaded at 15:46.
+  const w = (n, a, b) => ['work', n, `${hm(a)} of ${hm(b)}`, a / b];
+  function hm(m) { return `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`; }
+  const free = (l) => ['free', 'Free', l, 0], exp = (n, l) => ['exp', n, l, 0, 'Expected'], at = (n, l) => ['at', n, l, 0, 'At door'];
+  const A = [w('Northline', 38, 75), w('Crestway', 52, 60), free('Next 15:00'), w('Halden', 12, 45), ['done', 'Orbis', 'Leaving', 1, 'Complete'], w('Pacton', 31, 45),
+    ['free', 'Free', 'Next 16:00', 0], at('Merrow', 'Arrived 14:30'), w('Tallis', 44, 75), w('Northline', 20, 90), ['over', 'Kestrel', 'Next truck 14:45', 1, '22 min over'], w('Brightlane', 65, 75),
+    ['closed', 'Closed', 'Back 16:30', 0], exp('Orbis', 'Called 14:27'), w('Halden', 26, 60), free('Next 14:50'), w('Crestway', 9, 45), w('Merrow', 48, 75),
+    ['late', 'Pacton', 'Next truck 15:15', 1, '6 min over'], free('Next 15:45'), w('Tallis', 35, 45), at('Brightlane', 'Arrived 14:25'), w('Kestrel', 58, 75), free('Next 16:15')];
+  const B = [free('Next 16:15'), w('Tallis', 21, 60), w('Halden', 41, 45), free('Next 16:30'), w('Coastal', 12, 75), exp('Orbis', 'Called 15:42'),
+    null, w('Merrow', 66, 75), at('Pacton', 'Arrived 15:44'), w('Northline', 84, 90), free('Next 16:00'), w('Crestway', 33, 60),
+    ['closed', 'Closed', 'Back 16:30', 0], w('Orbis', 58, 75), ['late', 'Halden', 'Next truck 16:00', 1, '4 min over'], w('Brightlane', 47, 60), free('Next 16:45'), w('Kestrel', 15, 45),
+    free('Next 16:00'), w('Merrow', 8, 75), w('Northline', 36, 45), free('Next 17:00'), at('Tallis', 'Arrived 15:43'), w('Pacton', 52, 75)];
+  // 52 pixels, 13 by 4, filled from the bottom of the first column
+  const px = (i) => [Math.floor(i / 4) * 11, 33 - (i % 4) * 11];
+  const dots = (a, b) => { let d = ''; for (let i = a; i < b; i++) { const [x, y] = px(i); d += `M${x + 2} ${y}h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z`; } return d; };
+  const rings = () => { let d = ''; for (let i = 0; i < 16; i++) { const [x, y] = px(i); d += `M${x + 1.9} ${y + 0.6}h4.2a1.3 1.3 0 0 1 1.3 1.3v4.2a1.3 1.3 0 0 1-1.3 1.3h-4.2a1.3 1.3 0 0 1-1.3-1.3v-4.2a1.3 1.3 0 0 1 1.3-1.3z`; } return d; };
+  const crosses = () => { let d = ''; for (let i = 0; i < 52; i++) { const [x, y] = px(i); d += `M${x + 2} ${y + 2}l4 4M${x + 6} ${y + 2}l-4 4`; } return d; };
+  const TRACK = dots(0, 52), RINGS = rings(), CROSS = crosses();
+  const FILL = { late: '#f2b01e', over: '#d92d20' };
+  function meter([state, , , p]) {
+    if (state === 'exp' || state === 'at') return `<path d="${dots(16, 52)}" fill="#e4e4e1"/><path d="${RINGS}" fill="none" stroke="${state === 'at' ? '#565652' : '#8c8c87'}" stroke-width="${state === 'at' ? 1.5 : 1}"/>`;
+    if (state === 'closed') return `<path d="${TRACK}" fill="#e4e4e1"/><path d="${CROSS}" stroke="#565652" stroke-width="1.1"/>`;
+    const n = Math.round(p * 52);
+    return `<path d="${dots(n, 52)}" fill="#e4e4e1"/><path d="${dots(0, n)}" fill="${FILL[state] || '#8c8c87'}"/>`;
+  }
+  const board = $('board');
+  board.innerHTML = A.map((_, i) => `<div class="tile"><div class="t">${String(i + 1).padStart(2, '0')}<span></span></div><svg viewBox="0 0 140 41"></svg><b></b><small></small></div>`).join('');
+  const tiles = [...board.children].map((el) => ({ el, tag: el.querySelector('.t span'), svg: el.querySelector('svg'), b: el.querySelector('b'), s: el.querySelector('small'), key: '' }));
+  function setTile(i, d, pick) {
+    const t = tiles[i], key = d.join('|') + pick;
+    if (t.key === key) return;
+    t.key = key;
+    t.el.className = `tile ${d[0]}${pick ? ' pick' : ''}`;
+    t.tag.textContent = d[4] || ''; t.svg.innerHTML = meter(d); t.b.textContent = d[1]; t.s.textContent = d[2];
+  }
+
+  const words = '“Your slot closed at 13:30, but we can still fit you in today. We’ll text you a door.”'.split(' ');
+  $('quote').innerHTML = words.map((x) => `<span${/13:30/.test(x) ? ' class="m" style="letter-spacing:-.04em"' : ''}>${x}</span>`).join(' ');
+  const quote = [...$('quote').children];
+
+  // ---------------------------------------------------------------- Helpers
+  const stage = $('stage'), scene = $('scene'), cursor = $('cursor'), ripple = $('ripple');
+  const DUR = 13.6, W = 960, H = 540;   // one loop, in seconds; the frame, in design pixels
+  let zoom = 1, lastT = null;
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ramp = (t, a, b) => ease(clamp01((t - a) / (b - a)));
+  const bump = (t, a, b) => Math.sin(clamp01((t - a) / (b - a)) * Math.PI);
+  function track(keys, t) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [t1, v1] = keys[i];
+      if (t <= t1) {
+        const [t0, v0] = keys[i - 1], u = ease((t - t0) / (t1 - t0 || 1)), out = {};
+        for (const k in v1) out[k] = lerp(v0[k], v1[k], u);
+        if (keys[i][2] && 's' in out) out.s *= 1 - keys[i][2] * Math.sin(u * Math.PI);
+        return out;
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+  function box(el) {
+    let x = 0, y = 0, e = el;
+    while (e && e !== scene) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight, cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2 };
+  }
+
+  // ------------------------------------------- Where the camera and cursor go
+  let CAM, CUR;
+  const CLICKS = [3.05, 6.3];
+  function plan() {
+    const g = box($('gate')), y = box($('yard')), b = box(board), d7 = box(tiles[6].el), re = box($('reopen')), se = box($('send'));
+    const wide = { s: 0.86, x: b.cx, y: b.cy };
+    const gate = { s: 1.28, x: g.cx, y: g.cy + 6 };
+    const yard = { s: 1.3, x: y.x + 356, y: y.cy - 14 };
+    const text = { s: 1.38, x: y.x + 344, y: y.cy + 30 };
+    const door = { s: 2.35, x: d7.cx + 34, y: d7.cy + 12 };
+    CAM = [[0, wide], [0.15, wide], [1.25, gate, 0.3], [3.15, gate], [4.3, yard, 0.2], [6.45, yard], [7.2, text], [8.1, text], [9.0, door], [11.5, door], [12.7, wide], [DUR, wide]];
+    const off = { x: g.cx + 260, y: g.y + g.h + 60 }, r = { x: re.cx + 30, y: re.cy + 6 }, s = { x: se.cx + 34, y: se.cy + 6 };
+    CUR = [[1.3, off], [2.0, off], [2.85, r], [3.25, r], [4.5, { x: s.x + 160, y: s.y + 120 }], [5.3, { x: s.x + 160, y: s.y + 120 }], [6.1, s], [6.5, s], [7.2, { x: s.x + 60, y: s.y + 190 }]];
+  }
+
+  // ------------------------------------------------- The state for time t
+  const CLOCK = [[0, 946], [1.0, 866], [3.3, 866], [4.6, 872], [6.4, 872], [7.9, 872], [8.45, 876], [8.85, 878], [11.0, 946], [DUR, 946]];
+  const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
+  const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  function apply(t) {
+    lastT = t;
+    const cam = track(CAM, t);
+    scene.style.transform = `translate(${(W / 2 - cam.x * cam.s) * zoom}px, ${(H / 2 - cam.y * cam.s) * zoom}px) scale(${cam.s * zoom})`;
+
+    const cur = track(CUR, t);
+    let rip = null, press = 0;
+    for (const c of CLICKS) { press = Math.max(press, bump(t, c - 0.05, c + 0.2)); if (t >= c && t < c + 0.5) rip = (t - c) / 0.5; }
+    cursor.style.transform = `translate(${cur.x}px, ${cur.y}px) scale(${(1.1 / cam.s) * (1 - 0.14 * press)}) translate(-4.3px, -2.7px)`;
+    cursor.style.opacity = String(Math.max(ramp(t, 1.9, 2.2) * (1 - ramp(t, 3.4, 3.7)), ramp(t, 5.1, 5.4) * (1 - ramp(t, 6.8, 7.1))));
+    ripple.style.opacity = rip === null ? '0' : String(0.9 * (1 - rip));
+    if (rip !== null) ripple.style.transform = `translate(${cur.x}px, ${cur.y}px) scale(${(0.3 + 1.2 * ease(rip)) / cam.s})`;
+
+    // Gate: the words to say light up, then one action
+    quote.forEach((el, i) => { el.style.opacity = String(0.14 + 0.86 * ramp(t, 1.2 + i * 0.07, 1.5 + i * 0.07)); });
+    $('reopen').classList.toggle('is-hover', t > 2.7 && t < 3.4);
+    $('reopen').classList.toggle('is-down', t > 3.0 && t < 3.2);
+
+    // Yard: Fernhill goes in at the top, ahead of the two walk-ins
+    const join = ramp(t, 4.3, 4.8), sent = ramp(t, 6.4, 6.75), f = $('fern'), d = $('done');
+    f.style.opacity = String(ramp(t, 4.5, 4.8) * (1 - sent));
+    f.style.transform = `translateX(${(1 - join) * -40}px)`;
+    d.style.opacity = String(sent);
+    const drop = 190 * ramp(t, 4.15, 4.6) - 94 * sent;
+    $('q2').style.transform = `translateY(${84 + drop}px)`;
+    $('q3').style.transform = `translateY(${162 + drop}px)`;
+    $('q2').style.top = $('q3').style.top = '0';
+    const second = t >= 4.55 && t < 6.5;
+    put($('q2').querySelector('.n'), second ? '2' : '1'); put($('q3').querySelector('.n'), second ? '3' : '2');
+    $('send').classList.toggle('is-hover', t > 6.0 && t < 6.5);
+    $('send').classList.toggle('is-down', t > 6.25 && t < 6.42);
+
+    // The text to the driver
+    const sp = ramp(t, 6.95, 7.35) * (1 - ramp(t, 8.3, 8.6)), sms = $('sms');
+    sms.style.opacity = String(sp);
+    sms.style.transform = `translateY(${(1 - sp) * 26}px) scale(${0.96 + 0.04 * sp})`;
+
+    // The board. Away from door 07 it is either 14:32 or 15:46
+    const mins = lerp(...clockAt(t));
+    const later = t < 0.9 || t > 10;
+    for (let i = 0; i < 24; i++) if (i !== 6) setTile(i, i === 7 && t > 8.95 ? w('Merrow', Math.max(0, mins - 880), 75) : (later ? B : A)[i], false);
+    let seven, pick = false;
+    if (t < 0.9) { seven = ['done', 'Fernhill', 'Unloaded 15:46', 1, 'Complete']; pick = true; }
+    else if (t < 4.7) seven = A[6];
+    else if (t < 6.4) { seven = ['free', 'Free until 16:00', 'Fits Fernhill', 0]; pick = true; }
+    else if (t < 8.45) seven = exp('Fernhill', 'Called 14:32');
+    else if (t < 8.85) seven = at('Fernhill', 'Arrived 14:36');
+    else if (t < 11.02) { const u = Math.max(0, Math.min(68, mins - 878)); seven = w('Fernhill', u, 75); seven[3] = u / 68; }
+    else { seven = ['done', 'Fernhill', 'Unloaded 15:46', 1, 'Complete']; pick = true; }
+    setTile(6, seven, pick);
+    if (pick && seven[0] === 'free') { tiles[6].el.style.background = '#fff'; tiles[6].b.style.color = '#161615'; } else { tiles[6].el.style.background = ''; tiles[6].b.style.color = ''; }
+    tiles[6].el.style.transform = `scale(${1 + 0.05 * bump(t, 4.7, 5.05) + 0.05 * bump(t, 6.4, 6.75) + 0.04 * bump(t, 11.02, 11.35)})`;
+
+    put($('time'), fmt(mins));
+    put($('what'), t < 0.6 || t >= 11.02 ? 'Unloaded at door 07' : t < 3.1 ? 'Late, at the gate' : t < 6.4 ? 'Waiting in the yard' : t < 8.45 ? 'Sent to door 07' : t < 8.85 ? 'At door 07' : 'Unloading');
+  }
+  function clockAt(t) {
+    for (let i = 1; i < CLOCK.length; i++) if (t <= CLOCK[i][0]) { const [a, b] = [CLOCK[i - 1], CLOCK[i]]; return [a[1], b[1], clamp01((t - a[0]) / (b[0] - a[0]))]; }
+    return [946, 946, 0];
+  }
+
+  // ------------------------------------------------- Fit the frame, and run
+  // The same controls as the HX Insight cover: ?embed rests on one frame and
+  // plays on hover, ?t= freezes a second, ?scale= fixes the size for recording.
+  const params = new URLSearchParams(location.search), embed = params.has('embed');
+  if (embed) document.documentElement.classList.add('embed');
+  function fit() {
+    const fixed = parseFloat(params.get('scale')), pad = embed ? 0 : 48;
+    zoom = fixed > 0 ? fixed : Math.min((innerWidth - pad) / W, (innerHeight - pad) / H, embed ? 4 : 2);
+    stage.style.width = `${W * zoom}px`; stage.style.height = `${H * zoom}px`;
+    stage.style.borderRadius = embed ? '0' : `${4 * zoom}px`;
+    $('clock').style.transform = `scale(${zoom})`; $('clock').style.right = `${32 * zoom}px`; $('clock').style.bottom = `${30 * zoom}px`;
+  }
+  addEventListener('resize', () => { fit(); if (lastT !== null && CAM) apply(lastT); });
+  fit();
+  const REST = 13.3;
+  const frozen = params.has('t') ? parseFloat(params.get('t')) : null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Promise.all(['500 14px Geist', '500 14px "Geist Mono"'].map((x) => document.fonts.load(x))).catch(() => {}).then(() => {
+    plan();
+    if (frozen !== null || reduce) { apply((frozen ?? REST) % DUR); return; }
+    let now0 = embed ? REST : 0, target = null, fast = false, last = null, raf = 0, visible = true, playing = !embed;
+    const wrap = (v) => ((v % DUR) + DUR) % DUR;
+    const frame = (now) => {
+      const dt = last === null ? 0 : Math.min(now - last, 100);
+      last = now;
+      now0 += (dt / 1000) * (fast ? 6 : 1);
+      if (target !== null && now0 >= target) { now0 = target; target = null; fast = false; playing = false; }
+      apply(wrap(now0));
+      raf = playing ? requestAnimationFrame(frame) : 0;
+    };
+    const run = () => { if (!raf && playing && visible && !document.hidden) { last = null; raf = requestAnimationFrame(frame); } };
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? run() : halt(); }).observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? halt() : run()));
+    if (embed) addEventListener('message', (e) => {
+      if (e.origin !== location.origin || !e.data || !e.data.cmd) return;
+      if (e.data.cmd === 'hover' && e.data.on) { target = null; fast = false; playing = true; run(); }
+      else if (e.data.cmd === 'hover') { if (playing) { target = now0 + wrap(REST - now0); fast = true; } }
+      else if (e.data.cmd === 'once' && !playing) { target = now0 + DUR; fast = false; playing = true; run(); }
+    });
+    apply(wrap(now0));
+    run();
+  });
+})();
+</script>
+</body>
+</html>

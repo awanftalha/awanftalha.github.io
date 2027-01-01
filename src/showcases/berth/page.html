@@ -1,0 +1,31 @@
+<article class="cs-page ap sc be" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">A late truck shouldn’t set off a chain of phone calls</h1><p>Berth is one live schedule for a warehouse’s loading docks, shared by everyone who touches a truck. A self-initiated concept, designed start to finish with Figma and Claude.</p></header>
+
+<section class="stage" data-n="0" aria-label="Get the late truck unloaded">
+<div class="desk">
+<div class="desk__top"><p class="clock" data-hh>14:26</p><p class="who" data-who></p></div>
+<p class="sub" data-sub aria-live="polite"></p>
+<div class="bx act" data-act></div>
+<button type="button" class="again" data-reset hidden>Start over</button>
+</div>
+<div class="bx board" aria-label="Door board"><div class="board__h"><b>Door board</b><span data-count></span></div><div class="doors" data-doors></div></div>
+</section>
+<p class="stage__note">A sketch in the browser, rebuilt from the Figma components. Names and data are invented.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>Docks still run on phone calls, whiteboards and paper. So when one truck is late, everyone finds out at a different time, and nobody can say what happens next.</p></section>
+
+<section class="sc-sol"><h2>One schedule, on whatever each person already holds</h2>
+<div class="sol a"><div class="tile"><img class="el" style="width:700px;left:9%;bottom:0" width="1664" height="1157" src="img/gate.webp" alt="The gate tablet with a late truck open, the words to tell the driver, and one orange button: Reopen and check in."></div><h3>Gate, on a tablet</h3><p class="t">The clerk gets one action, and the words to say.</p></div>
+<div class="sol b"><div class="tile"><img class="el ph" style="width:310px;left:50%;margin-left:-155px;bottom:-58px" width="780" height="1688" src="img/texts.webp" alt="Three text messages to the driver. The last one says to go to door 07 and follow the blue line."></div><h3>Driver, by text</h3><p class="t">No app to install.</p></div>
+<div class="sol b"><div class="tile"><img class="el ph" style="width:290px;left:50%;margin-left:-145px;bottom:-22px" width="786" height="1572" src="img/handheld.webp" alt="The dock crew’s handheld at door 07: 38 minutes left, a pallet meter, and two large buttons."></div><h3>Dock crew, handheld</h3><p class="t">Big enough for gloves.</p></div>
+<div class="sol a"><div class="tile dk"><img class="el" style="width:860px;left:9%;top:56px" width="1920" height="1080" src="img/wall.webp" alt="The wall screen: 24 dark doors, with only door 11 in red and door 19 in amber."></div><h3>Quiet, until a door needs you</h3><p class="t">My first board shouted. Every door wanted attention, so none got it. I took the color away until only the problem was left.</p></div>
+</section>
+
+<section class="sys-b"><h2>Then the system, before any screen</h2><p class="lead">I set the rules and Claude built the components in Figma. Nothing is fully round. Every number is in mono. Orange means “this one” or “do this next”.</p>
+<div class="sys-g">
+<figure><div class="bx one"><div class="one__t" data-one></div><div class="states" role="group" aria-label="Door states" data-states></div></div><figcaption><b>One door tile, nine states</b>Pick a state. The same pallet meter carries all of them.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" decoding="async" width="880" height="1584" src="img/light.webp" alt="A check-in form in the light theme."><img loading="lazy" decoding="async" width="880" height="1584" src="img/dark.webp" alt="The same check-in form in the dark theme."></div><figcaption><b>The same components in light and dark</b>Shown at the tablet size.</figcaption></figure>
+</div></section>
+
+<section class="sc-res"><h2>I designed the bad day first</h2><div><div class="sc-nums"><div><b>11</b><span>flows</span></div><div><b>54</b><span>screens</span></div><div><b>53</b><span>components</span></div><div><b>5</b><span>devices</span></div></div><p>I mapped 11 flows with Claude, then had it pick them apart. What if the order number is wrong? What if the door breaks? It found the gaps and suggested answers. I decided what stayed.</p><h3>What I’d do next</h3><p>Berth is a concept. I worked the rules out on paper, not with real drivers, clerks or dock crews. Before building it, I’d spend a morning at a gate and let them break it.</p></div></section>
+<div class="sc-end"></div></div></article>

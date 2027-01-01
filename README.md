@@ -96,7 +96,9 @@ showcase is `src/showcases/<slug>/` (`page.html`, `app.css`, `app.js`), with its
 `public/assets/showcase/<slug>/`; `{{i:name}}` puts in an icon from `src/showcases/icons/`.
 A case study without that folder shows its page with no tabs. `/work/<slug>#case-study`, or a
 link to one of its sections, opens the case study directly. `/hobby-lab/carhis` and
-`/hobby-lab/idea-recorder` use the same folders, without tabs.
+`/hobby-lab/idea-recorder` use the same folders, without tabs. So does `/work/berth`
+(`src/pages/work/berth.astro`), a showcase with no case study; its home tile plays
+`public/home/covers/berth.html`.
 
 ## Case studies
 

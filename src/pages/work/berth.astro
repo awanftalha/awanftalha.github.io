@@ -1,0 +1,23 @@
+---
+// /work/berth. A showcase on its own, with no case study behind it, so no tab
+// bar: the interactive page in src/showcases/berth, inside the site's own nav,
+// contact section and footer.
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/site/Cta.astro';
+import { showcase } from '../../lib/showcase.js';
+import '../../styles/case.css';
+import '../../styles/showcase-fonts.css';
+import '../../styles/showcase.css';
+
+const s = showcase('berth');
+---
+<Base title="Berth" description="One live schedule for a warehouse’s loading docks, and the design system behind it." path="/work/berth" ogImage="/assets/og/berth.png" ogImageWidth={1200} ogImageHeight={627}>
+  <link slot="head" rel="preload" href={s.font} as="font" type="font/woff2" crossorigin>
+  <link slot="head" rel="preload" href="/home/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <style is:inline set:html={s.css}></style>
+  <div id="showcase" set:html={s.html} />
+  <script is:inline set:html={s.js}></script>
+
+  <Cta />
+  <script>import '../../scripts/case.js';</script>
+</Base>
