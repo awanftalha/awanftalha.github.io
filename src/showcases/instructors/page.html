@@ -1,0 +1,24 @@
+<article class="cs-page ap sc it" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">The instructors put the paper down</h1><p>A tablet app used in the aircraft while the session is still running. I was product owner and sole designer.</p></header>
+<section class="stage" data-state="ready" aria-label="Try a session">
+<div class="stage__bar"><span data-status>Session 3, AW139 simulator</span><div class="stage__btns"><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="stage__words"><p class="say" data-say>Grade it while it’s still flying.</p><p class="sub" data-sub>Nine exercises, one instructor, no desk afterwards.</p></div>
+<div class="desk"><button type="button" class="startb" data-start>Start session</button>
+<div class="grades" data-grades hidden role="group" aria-label="Grade this exercise"><button type="button" data-g="pass"><span>{{i:check-bold}}</span>Pass</button><button type="button" data-g="part"><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="62"/></svg></span>Partial</button><button type="button" data-g="rep"><span>{{i:arrow-counter-clockwise-bold}}</span>Repeat</button></div>
+<div class="why" data-why hidden><p>What happened?</p><div><button type="button">Checklist from memory</button><button type="button">Late on the calls</button><button type="button">Over-controlled</button><button type="button">Needed a prompt</button><button type="button">Correct but slow</button></div></div>
+<div class="pad" data-pad hidden><canvas data-sig aria-label="Signature pad"></canvas><p data-padhint>Sign with your finger</p><div class="pad__b"><button type="button" data-clear>Clear</button><button type="button" data-sign disabled>Sign the sheet</button></div></div>
+<p class="done" data-done hidden>0<span>sheets of paper</span></p></div>
+<div class="nine" data-nine role="group" aria-label="Nine exercises"></div></section>
+<p class="stage__note">This is a sketch of a session in the browser. Exercises take seconds instead of minutes, and the names are invented. Which words fade in the note below is an illustration.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>The record was written twice, the first time badly: graded on paper in the cockpit, then typed up at a desk afterwards.</p></section>
+
+<section class="sc-sol"><h2>Solutions</h2>
+<div class="sol x"><h3>Record it while it happens</h3><p class="t">“We still have to do it on paper and then on the web.” That sentence was the brief for this release. Slide the note from the cockpit to the desk.</p><div class="panel memo is-wide"><p class="memo__t" data-memo></p>
+<div class="memo__s"><label for="delay" data-delay>In the air</label><input id="delay" type="range" min="0" max="100" value="0" data-range></div><div class="memo__e" aria-hidden="true"><span>Release two: in the aircraft</span><span>Release one: at a desk</span></div></div></div>
+<div class="sol b"><div class="tile"><img class="el ph" style="width:620px;left:9%;top:44px;border-radius:0" src="img/c-grade.webp" alt="The grading sheet: Pass, Partial and Repeat, with quick phrases and a note."></div><h3>Grading an exercise</h3><p class="t">Anything other than Pass asks for a note and offers quick phrases drawn from what instructors really write.</p></div>
+<div class="sol a"><div class="tile"><img class="el ph" style="width:86%;left:7%;top:76px;border-radius:0" src="img/c-run.webp" alt="Flying now: hydraulic system failure in the cruise, its tolerances, and Pass, Partial and Repeat."></div><h3>Running the session</h3><p class="t">The exercise being flown has three 64px grades with the tolerances beside them; every other exercise is one tap below.</p></div>
+</section>
+
+<section class="sc-res"><h2>Result</h2><div><div class="sc-nums"><div><b>0</b><span>sheets of paper in the cockpit</span><small>Reported by the instructors</small></div><div><b>6 of 6</b><span>trial instructors flying with it</span></div><div><b>2 → 1</b><span>passes over the record</span></div></div></div></section>
+<p class="sc-more"><button type="button" class="sc-go" data-open-study>Read the full case study</button></p><div class="sc-end"></div></div></article>

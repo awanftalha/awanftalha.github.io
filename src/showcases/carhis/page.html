@@ -1,0 +1,65 @@
+<article class="cs-page ap ch" aria-labelledby="t">
+<header class="cs-head"><h1 class="cs-head__title" id="t">CarHis</h1>
+<p class="cs-head__intro">An Android app for my car’s service history. It reminds me before the next service, and updates the mileage on its own when my phone connects to the car.</p>
+<dl class="cs-meta"><div><dt>Role</dt><dd>Product design and Android build</dd></div><div><dt>Platform</dt><dd>Android, Flutter and Kotlin</dd></div><div><dt>Status</dt><dd>Working APK on my phone</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></header>
+<section class="stage" data-state="rest" aria-label="Try going for a drive">
+<div class="stage__bar"><span data-status></span><div class="stage__btns"><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="stage__words"><p class="say" data-say aria-live="polite"></p><p class="sub" data-sub></p></div>
+<div class="odo" data-odo role="img"><span class="til" aria-hidden="true">~</span></div>
+<div class="road" aria-hidden="true"><i data-road></i></div>
+<div class="ctl"><button type="button" class="go" data-go>{{i:steering-wheel-bold}}<span>Hold to drive</span></button><button type="button" class="alt" data-yes hidden>Count it</button><button type="button" class="alt" data-no hidden>Not a drive</button><button type="button" class="alt" data-dash hidden>Read the dash</button><p class="spd" aria-hidden="true"><b data-spd>0</b> km/h</p></div></section>
+<p class="stage-note">This is a sketch in the browser with sample numbers. It runs faster than a real drive.</p>
+
+<div class="cs-content">
+<header class="head"><p class="cs-section-title">/* 01 The idea */</p><h2>Reminders are only as good as the mileage</h2></header>
+<p>Most service intervals are counted in kilometres, and few people keep typing their odometer into an app. So CarHis had to know how far the car has gone without being asked.</p>
+<div class="scope"><div><h3>Once, on the first day</h3><ul><li>Add your car</li><li>Pick its Bluetooth</li><li>Allow tracking</li></ul></div><div class="later"><h3>After that</h3><ul><li>Drive</li><li>Confirm the odometer</li><li>Log a service</li></ul></div></div>
+
+<header class="head"><p class="cs-section-title">/* 02 The number */</p><h2>An estimate that admits it’s an estimate</h2></header>
+<p>Tracking drifts a little on every trip. A quick reading every few weeks pulls it back. Until then, the number carries a ~ so you know what you are looking at.</p>
+<div class="panel drift is-wide"><div class="drift__t"><div><p class="big"><span data-do>22</span> km</p><p data-dl aria-live="polite"></p></div><div class="seg" role="group" aria-label="Odometer checks"><button type="button" data-m="ask" aria-pressed="true">With checks</button><button type="button" data-m="no" aria-pressed="false">Never checked</button></div></div>
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 298H1000"/><path class="fill" data-df/><path class="ln" data-dp pathLength="1"/></svg><div class="drift__x" aria-hidden="true"><span>Day 1</span><span>34</span><span>68</span><span>102</span></div></div>
+<ul class="path"><li><b>{{i:bluetooth-bold}}Bluetooth says which car</b>The stereo shares no mileage, only that it’s connected.</li><li><b>{{i:map-pin-bold}}GPS measures the drive</b>Only distance and times are kept. The route never leaves the phone.</li><li><b>{{i:gauge-bold}}The odometer is the truth</b>Tracking is the convenience. A real reading always wins.</li></ul>
+
+<header class="head"><p class="cs-section-title">/* 03 What’s due */</p><h2>Drive ahead and see what comes up</h2></header>
+<p>Drag the car down the road. Services come due by distance, so the reminder moves with the mileage and not with the calendar alone.</p>
+<div class="panel due is-wide" data-due="ok"><div class="due__t"><p class="due__k"><span data-uk></span> km</p><p class="due__h" data-uh aria-live="polite"></p></div>
+<div class="lane" data-lane><i class="lane__l"></i><span class="pin" data-pin="0"><b>Oil change</b><em></em></span><span class="pin b" data-pin="1"><b>Tyre rotation</b><em></em></span><div class="car" data-car role="slider" tabindex="0" aria-label="Odometer" aria-valuemin="48312" aria-valuemax="55000">{{i:car-profile-fill}}</div></div>
+<div class="due__f"><p data-uf></p><button type="button" data-log hidden>Log it as done</button></div></div>
+
+<header class="head"><p class="cs-section-title">/* 04 The details */</p><h2>It asks when it isn’t sure</h2></header>
+<div class="rules is-wide">
+<figure><div class="im"><img style="object-position:50% 0" src="img/c-health.webp" alt="Tracking health: last drive detected 2 hours ago, three permissions done and the battery saver to fix."></div><figcaption><b>You can see that tracking works</b>Phone makers' battery savers kill apps in the background, so this screen checks and says how to fix it.</figcaption></figure>
+<figure><div class="im"><img src="img/c-check.webp" alt="48,290 typed in, 22 km below the estimate. That’s normal."></div><figcaption><b>“That’s normal”</b>The gap is shown and explained, so a small correction doesn’t look like a fault.</figcaption></figure>
+<figure><div class="im"><img src="img/c-trip.webp" alt="Top speed 18 km/h. Was this a drive? Count it, or not a drive."></div><figcaption><b>A walk with earbuds looks like a drive</b>Trips with a top speed under 25 km/h wait for you instead of counting.</figcaption></figure></div>
+
+<header class="head"><p class="cs-section-title">/* 05 Screens */</p><h2>From the first day to the day you sell it</h2></header>
+<div class="shots is-wide"><figure><button type="button" aria-label="Open Welcome"><img src="img/welcome.webp" alt="CarHis welcome screen: your car’s whole history."></button><figcaption><b>Welcome</b>The promise, shown with two real cards.</figcaption></figure>
+<figure><button type="button" aria-label="Open Add a car"><img src="img/add.webp" alt="Add your car, with an odometer of 48,274 km."></button><figcaption><b>Add a car</b>Today’s odometer is the starting point.</figcaption></figure>
+<figure><button type="button" aria-label="Open Pick its Bluetooth"><img src="img/connect.webp" alt="Which one is your car? Corolla BT is selected."></button><figcaption><b>Pick its Bluetooth</b>From the devices already paired.</figcaption></figure>
+<figure><button type="button" aria-label="Open Allow tracking"><img src="img/allow.webp" alt="Set up tracking, with 1 of 4 permissions done."></button><figcaption><b>Allow tracking</b>One permission at a time, each with its reason.</figcaption></figure>
+<figure><button type="button" aria-label="Open Garage"><img src="img/garage.webp" alt="Garage with a Corolla on automatic tracking and a Civic on manual."></button><figcaption><b>Garage</b>Every car, its mileage and its next service.</figcaption></figure>
+<figure><button type="button" aria-label="Open Driving"><img src="img/driving.webp" alt="Driving now: 12.4 km this trip."></button><figcaption><b>Driving</b>You can close the app. It keeps counting.</figcaption></figure>
+<figure><button type="button" aria-label="Open Trips"><img src="img/trips.webp" alt="A 3.1 km trip with a top speed of 18 km/h, asking if it was a drive."></button><figcaption><b>Trips</b>A slow trip waits for an answer.</figcaption></figure>
+<figure><button type="button" aria-label="Open Odometer check"><img src="img/check.webp" alt="Quick odometer check with 48,290 km typed in."></button><figcaption><b>Odometer check</b>A reading every few weeks corrects the drift.</figcaption></figure>
+<figure><button type="button" aria-label="Open Your car"><img src="img/vehicle.webp" alt="Corolla at about 48,312 km, with an oil change in 1,188 km."></button><figcaption><b>Your car</b>Mileage, next service and last service.</figcaption></figure>
+<figure><button type="button" aria-label="Open Due"><img src="img/due.webp" alt="Due: air filter overdue, brake pads due soon."></button><figcaption><b>Due</b>Overdue, due soon and coming up, across all cars.</figcaption></figure>
+<figure><button type="button" aria-label="Open Log a service"><img src="img/log.webp" alt="Log service, with oil change and oil filter picked."></button><figcaption><b>Log a service</b>The odometer is filled in from the estimate.</figcaption></figure>
+<figure><button type="button" aria-label="Open Schedule"><img src="img/schedule.webp" alt="Service schedule with a switch for each interval."></button><figcaption><b>Schedule</b>Each interval, by distance or by time.</figcaption></figure>
+<figure><button type="button" aria-label="Open Service history"><img src="img/history.webp" alt="Service history: Rs 22,000 spent in 2026."></button><figcaption><b>Service history</b>What was done, when and for how much.</figcaption></figure>
+<figure><button type="button" aria-label="Open Report for a buyer"><img src="img/pdf.webp" alt="Service history report for a Toyota Corolla 2019."></button><figcaption><b>Report for a buyer</b>The whole history as one PDF.</figcaption></figure>
+<figure><button type="button" aria-label="Open Tracking health"><img src="img/health.webp" alt="Tracking health: working, with one thing to fix."></button><figcaption><b>Tracking health</b>Says what is working and what to fix.</figcaption></figure>
+<figure><button type="button" aria-label="Open Ask CarHis"><img src="img/ask.webp" alt="A conversation in Ask CarHis about a warning light."></button><figcaption><b>Ask CarHis</b>Next. Guidance that knows your car’s history.</figcaption></figure>
+</div>
+<section class="cs-stats is-wide" aria-label="In numbers"><div class="cs-stat"><p class="cs-stat__value">24</p><p class="cs-stat__label">screens</p></div><div class="cs-stat"><p class="cs-stat__value">7</p><p class="cs-stat__label">flows</p></div><div class="cs-stat"><p class="cs-stat__value">26</p><p class="cs-stat__label">components</p></div><div class="cs-stat"><p class="cs-stat__value">32</p><p class="cs-stat__label">design tokens, with light and dark values</p></div></section>
+
+<header class="head"><p class="cs-section-title">/* 06 The limits */</p><h2>What the phone wouldn’t do</h2></header>
+<p>Each limit changed the design. Press one to see what I did about it.</p>
+<div class="lim is-wide"><div class="lim__b" role="group" aria-label="Limits" data-lb></div><div class="lim__a" aria-live="polite"><p data-la></p></div></div>
+
+<header class="head"><p class="cs-section-title">/* 07 Where it stands */</p><h2>Designed in Figma, built with Claude Code</h2></header>
+<div class="open is-wide"><div class="q"><h3>Today</h3><ul><li>There is a working APK on my phone.</li><li>It’s a Flutter app with a native Kotlin tracking engine. Claude Code wrote the code from a written spec and a screen map of the Figma file.</li></ul></div>
+<div class="n"><h3>Next</h3><ul><li>A one-week real-drive test, before building everything around automatic tracking.</li><li>Ask CarHis: describe a problem or send a photo of a warning light, and get guidance for your exact car.</li></ul><h3>About this project</h3><ul><li>A solo hobby project, designed for my own car first, with no user research.</li><li>Light mode is designed. The dark values exist, but no dark screens are drawn yet.</li></ul></div></div>
+<p class="back"><a href="/hobby-lab"><svg aria-hidden="true"><use href="#i-out"/></svg>Back to Hobby Lab</a></p>
+</div></article>
+<dialog class="cs-lightbox" aria-label="Image viewer" data-lenis-prevent><div class="cs-lightbox__bar"><p class="cs-lightbox__count" aria-live="polite"></p><button class="btn-line" type="button" data-lb="close">Close</button></div><figure class="cs-lightbox__stage"><img alt=""><figcaption class="cs-lightbox__caption"></figcaption></figure><div class="cs-lightbox__nav"><button class="btn-line" type="button" data-lb="prev">Previous</button><button class="btn-line" type="button" data-lb="next">Next</button></div></dialog>

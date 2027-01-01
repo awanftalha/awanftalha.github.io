@@ -1,0 +1,38 @@
+/* The Showcase / Case study tab bar, and the change between the two views. */
+.viewbar {
+  --spring: cubic-bezier(.3, 1.25, .4, 1);
+  --glide: .8s;
+  position: fixed; z-index: 45; top: calc(var(--nav-h) + 16px); left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 8px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 12px 28px -12px rgb(28 28 28 / .28);
+  font-size: 15px; font-weight: 600;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  /* A damped spring: eases away, passes the mark by 1%, settles. */
+  .viewbar { --spring: linear(0, .008 3%, .034 6.5%, .085 11%, .17 16%, .29 21.5%, .44 28%, .6 35%, .735 42%, .845 49%, .925 56%, .975 63%, 1.003 70%, 1.012 78%, 1.008 87%, 1); }
+}
+.viewbar button, .viewbar__ink span { display: grid; place-items: center; min-height: 44px; padding: 0 22px; white-space: nowrap; letter-spacing: var(--track-body); }
+.viewbar button { border-radius: var(--r); color: var(--text-muted); transition: color .2s; }
+.viewbar button:hover { color: var(--text); }
+.viewbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
+/* The dark highlight slides one way while the white labels inside it slide the
+   other, so each letter changes colour exactly where the edge passes it. */
+.viewbar__pill { position: absolute; inset: 4px 50% 4px 4px; overflow: hidden; border-radius: var(--r); background: var(--pill); color: var(--pill-text); pointer-events: none; }
+.viewbar__ink { display: grid; grid-template-columns: 1fr 1fr; width: 200%; height: 100%; }
+.viewbar__pill, .viewbar__ink { transition: transform var(--glide) var(--spring); will-change: transform; }
+.viewbar[data-on=study] .viewbar__pill { transform: translateX(100%); }
+.viewbar[data-on=study] .viewbar__ink { transform: translateX(-50%); }
+
+/* Space under the bar: as much as above it, then the page's own breathing room. */
+.views { position: relative; }
+.views > [hidden] { display: none; }
+#showcase > .cs-page { padding-top: calc(var(--nav-h) + 108px); }
+#case-study > .cs-page { padding-top: calc(var(--nav-h) + 116px); }
+.views > .is-leaving { position: absolute; left: 0; right: 0; pointer-events: none; }
+@media (max-width: 767px) {
+  .viewbar { top: calc(var(--nav-h) + 12px); }
+  .viewbar button, .viewbar__ink span { padding: 0 18px; }
+  #showcase > .cs-page, #case-study > .cs-page { padding-top: calc(var(--nav-h) + 92px); }
+}
+@media (prefers-reduced-motion: reduce) { .viewbar__pill, .viewbar__ink { transition: none; } }
+@media print { .viewbar { display: none; } }

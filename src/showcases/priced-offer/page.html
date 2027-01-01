@@ -1,0 +1,28 @@
+<article class="cs-page ap sc po" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">Turning a phone call into a priced offer</h1><p>A dispatch platform for helicopter operators. I was product owner and sole designer, end to end.</p></header>
+
+<section class="stage" data-state="call" aria-label="Take the call">
+<div class="stage__bar"><span data-status>Incoming call</span><div class="stage__btns"><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="stage__words"><p class="call" data-call>“Hi, it’s <span class="nb"><button type="button" data-f="client">Alpine Rescue</button>.</span> We need a helicopter for a <span class="nb"><button type="button" data-f="task">mountain rescue job</button>,</span> up from <span class="nb"><button type="button" data-f="area">Fährstrasse 37 in Bern</button>.</span> It has to be <span class="nb"><button type="button" data-f="date">the 21st of March</button>.</span> Oh, and you’ll get the exact <span class="nb"><button type="button" data-f="note">landing zone on Friday</button>.”</span></p>
+<p class="sub" data-sub aria-live="polite">Press what you hear, in any order. Calls don’t follow one.</p></div>
+<div class="desk"><div class="ng cap" data-cap><div class="cap__h"><p class="h">Quick capture</p><p class="m" data-timer>Target: under 45 seconds</p></div>
+<div class="fld w" data-to="client"><span>Client</span><p></p></div><p class="auto" data-auto>{{m:bolt}}Offer number <b>44532/10</b><i>AUTO</i></p>
+<div class="fld" data-to="date"><span>Date(s)</span><p></p></div><div class="fld" data-to="task"><span>Task type</span><p></p></div>
+<div class="fld w" data-to="area"><span>Area</span><p></p></div><div class="fld w" data-to="note"><span>Note</span><p></p></div>
+<div class="cap__f"><p class="m" data-left>5 things to catch</p><button type="button" class="btn" data-save disabled>Build the offer</button></div></div>
+<div class="ng led" data-led hidden><div class="cap__h"><p class="h">Offer 44532/10</p><p class="m">Draft</p></div>
+<div class="led__b"><div class="bar" aria-hidden="true"><i></i><i></i></div><p><span><i class="k b"></i>FL1, 21.03</span><b data-n="18500">0</b></p><p><span><i class="k o"></i>FL2, 25.03</span><b data-n="20500">0</b></p><p class="ln"><span>Subtotal</span><b data-n="39000">0</b></p><p><span>Discount 5%</span><b data-n="-1950">0</b></p><p class="tot"><span>Total CHF</span><b data-n="37050">0</b></p></div><div class="cap__f"><p class="m">Crew, call times, legs and prices filled in as <i class="a">AUTO</i></p></div></div></div></section>
+<p class="stage__note">A sketch in the browser, rebuilt from the Figma components. The second flight comes from the client’s previous job. Names and data are invented.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>One form served four tasks at once: 60+ fields across 12 parallel tables, so dispatchers wrote the offer on a notepad during the call and typed it in afterwards.</p></section>
+
+<section class="sc-sol"><h2>Solutions</h2>
+<div class="sol a"><div class="tile"><img class="el" style="width:500px;left:8%;top:40px" src="img/po-quick.webp" alt="The quick capture window with client, date, task type, area and note filled in."></div><h3>Capture gets its own front door</h3><p class="t">The page failed during the call, so the design starts there. The test I held it to was the notepad: can a dispatcher type into this as fast as they’d scribble?</p></div>
+<div class="sol b"><div class="tile"><img class="el" style="width:296px;left:10%;top:36px" src="img/po-rail.webp" alt="The left rail: job and client done, flight one done, flight two has no aircraft."><img class="el" style="width:282px;right:8%;bottom:36px" src="img/po-ready.webp" alt="Ready to send: 5 of 8, three items outstanding, two of them blocking."></div><h3>No wizard</h3><p class="t">What people actually want from a wizard is knowing what’s left, so the left rail shows that, and the dispatcher can still jump anywhere in any order.</p></div>
+<div class="sol w"><div class="txt"><h3>Derive everything the system already knows</h3><p class="t">Offer numbers, overflight legs, prices, crew and call times used to be typed by hand. Now they’re derived and marked AUTO.</p></div>
+<div class="tile der"><div class="ng der__c el"><div class="der__h"><p class="h">Timing</p><p class="m">dashed = derived</p></div><label class="der__r" for="po-t">Client requested <output data-req>12:00</output></label><input id="po-t" type="range" min="420" max="1020" step="15" value="720" data-range>
+<div class="der__l" role="group" aria-label="Lead time"><span class="m">Lead time</span><button type="button" aria-pressed="false" data-lead="30">30 min</button><button type="button" aria-pressed="true" data-lead="45">45 min</button><button type="button" aria-pressed="false" data-lead="60">60 min</button></div>
+<div class="der__o"><div><span>Crew call</span><b data-call-t>11:15</b><i>AUTO</i></div><div><span>Off blocks until</span><b data-land>13:03</b><i>AUTO</i></div></div></div></div></div></section>
+
+<section class="sc-res"><h2>Result</h2><div><div class="sc-nums"><div><b>2–3 h → ~20 min</b><span>from offer to a complete dispatch plan</span><small>System logs and the team’s own estimate</small></div><div><b>2 → 1</b><span>entry passes per offer</span></div><div><b>8</b><span>operators use it every day</span></div></div></div></section>
+<p class="sc-more"><button type="button" class="sc-go" data-open-study>Read the full case study</button></p><div class="sc-end"></div></div></article>

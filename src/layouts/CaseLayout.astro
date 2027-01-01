@@ -12,6 +12,7 @@ import Stats from '../components/case/Stats.astro';
 import Snapshot from '../components/case/Snapshot.astro';
 import { components } from '../components/case/index.js';
 import { outline } from '../lib/reading.js';
+import Views from '../components/case/Views.astro';
 import '../styles/case.css';
 
 const { entry } = Astro.props;
@@ -21,42 +22,44 @@ const { sections, deeper } = outline(entry.body ?? '');
 const hasRail = sections.length > 0 || deeper.length > 0;
 ---
 <Base title={d.title} description={d.seo.description} path={`/work/${entry.id}`} ogImage={d.seo.ogImage}>
-  <article class="cs-page cs-page--case" aria-labelledby="cs-title">
-    <PageHeader entry={entry} />
+  <Views slug={entry.id}>
+    <article class="cs-page cs-page--case" aria-labelledby="cs-title">
+      <PageHeader entry={entry} />
 
-    <div class="cs-cover">
-      <Loop src={d.cover.video} poster={d.cover.poster} alt={d.cover.alt} posterAlt={d.cover.alt} priority />
-    </div>
-
-    <div class:list={['cs-body', { 'has-rail': hasRail }]}>
-      {hasRail && (
-        <nav class="cs-rail" aria-label="On this page" data-rail>
-          <p class="cs-rail__label">On this page</p>
-          <ol class="cs-rail__list">
-            {sections.map((s) => <li><a href={`#${s.id}`} data-rail-link>{s.label}</a></li>)}
-          </ol>
-          {deeper.length > 0 && (
-            <details class="cs-rail__deeper">
-              <summary>Go deeper ({deeper.length})</summary>
-              <ol class="cs-rail__list">
-                {deeper.map((g) => <li><a href={`#${g.id}`} data-rail-deeper>{g.label}</a></li>)}
-              </ol>
-            </details>
-          )}
-        </nav>
-      )}
-
-      <div class="cs-content">
-        {d.nda && <Snapshot />}
-        <Summary summary={d.summary} />
-        <Stats stats={d.stats} />
-        <Content components={components} />
+      <div class="cs-cover">
+        <Loop src={d.cover.video} poster={d.cover.poster} alt={d.cover.alt} posterAlt={d.cover.alt} priority />
       </div>
-    </div>
 
-    <PageEnd entry={entry} />
-  </article>
+      <div class:list={['cs-body', { 'has-rail': hasRail }]}>
+        {hasRail && (
+          <nav class="cs-rail" aria-label="On this page" data-rail>
+            <p class="cs-rail__label">On this page</p>
+            <ol class="cs-rail__list">
+              {sections.map((s) => <li><a href={`#${s.id}`} data-rail-link>{s.label}</a></li>)}
+            </ol>
+            {deeper.length > 0 && (
+              <details class="cs-rail__deeper">
+                <summary>Go deeper ({deeper.length})</summary>
+                <ol class="cs-rail__list">
+                  {deeper.map((g) => <li><a href={`#${g.id}`} data-rail-deeper>{g.label}</a></li>)}
+                </ol>
+              </details>
+            )}
+          </nav>
+        )}
 
-  <Cta />
+        <div class="cs-content">
+          {d.nda && <Snapshot />}
+          <Summary summary={d.summary} />
+          <Stats stats={d.stats} />
+          <Content components={components} />
+        </div>
+      </div>
+
+      <PageEnd entry={entry} />
+    </article>
+
+    <Cta />
+  </Views>
   <script>import '../scripts/case.js';</script>
 </Base>

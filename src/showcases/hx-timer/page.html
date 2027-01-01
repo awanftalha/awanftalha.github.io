@@ -1,0 +1,24 @@
+<article class="cs-page ap sc tm" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">One button, always in reach</h1><p>A small desktop app for tracking time against projects. I was the lead product designer, on Windows and Mac.</p></header>
+<section class="stage" data-state="ready" aria-label="Try the timer">
+<div class="stage__bar"><span data-status>09:02</span><div class="stage__btns"><button type="button" data-break hidden>Take a break</button><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="stage__words"><p class="say" data-say>Press it to start the day.</p><p class="clock" data-clock hidden></p>
+<p class="sub" data-sub>Nine hours go by in half a minute.</p>
+<div class="tasks" data-tasks role="group" aria-label="Project" hidden><button type="button" data-p="pay" aria-pressed="true">Payroll revamp</button><button type="button" data-p="tax" aria-pressed="false">Tax filing portal</button><button type="button" data-p="bank" aria-pressed="false">Mobile banking</button></div>
+<div class="ask" data-ask hidden><button type="button" data-a="keep">Work, keep it</button><button type="button" data-a="brk">A break</button><button type="button" data-a="drop">Not work, discard it</button></div></div>
+<div class="stage__btn"><button type="button" class="key" data-go aria-label="Start timer"><span class="key__face"><i data-ic></i></span></button></div>
+<div class="day"><div class="rib" data-rib><i class="nowline" data-now></i></div><div class="hours" aria-hidden="true"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div></div></section>
+<p class="stage__note">This is a sketch of the timer in the browser. Nine hours take about half a minute, and the names are invented.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>People filled in the clock sheet at the end of the day or the week. Leaving the work to log time broke focus. And project billing and payroll needed real times.</p></section>
+
+<section class="sc-sol"><h2>Solutions</h2>
+<div class="sol x"><h3>Ask about idle time, don’t guess</h3><p class="t">A wrong guess ends up in payroll or project billing, so the app asks instead of guessing.</p><div class="panel idle is-wide"><p class="big" data-total aria-live="polite">7h 54m</p><p class="idle__cap">worked on Monday 16 November</p>
+<div class="slice" aria-hidden="true"><div class="rib" data-slice></div><div class="hours"><span>15:20</span><span data-gapcap>16:26 to 16:40</span><span>18:05</span></div></div>
+<div class="opts" role="group" aria-label="What was this time?"><button type="button" data-o="pay" aria-pressed="false"><b>Work, keep it</b>Stays on Payroll revamp.</button><button type="button" data-o="brk" aria-pressed="false"><b>A break</b>Joins the day’s breaks.</button><button type="button" data-o="tax" aria-pressed="false"><b>Another project</b>Moves to Tax filing portal.</button><button type="button" data-o="drop" aria-pressed="true"><b>Not work, discard it</b>Never reaches the clock sheet.</button></div></div></div>
+<div class="sol b"><div class="tile"><img class="full" style="object-position:50% 0%" src="img/c-switch.webp" alt="The project picker open, with a note that picking a task saves 2h 41m on Payroll revamp."></div><h3>Switch tasks in one click</h3><p class="t">Picking another task saves the last entry and starts the next one in the same click.</p></div>
+<div class="sol a"><div class="tile"><img class="full" style="object-position:50% 50%" src="img/c-menu.webp" alt="The menu bar dropdown with Payroll revamp at 1:46:10, Break and Stop."></div><h3>Everything from the menu bar or tray</h3><p class="t">Start, stop, break and switch with the window closed.</p></div>
+</section>
+
+<section class="sc-res"><h2>Result</h2><div><div class="sc-nums"><div><b>1 click</b><span>to start the day, with yesterday’s project already picked</span></div><div><b>1 click</b><span>to switch tasks</span></div><div><b>All</b><span>employees now track their time with it</span><small>Reported</small></div></div></div></section>
+<p class="sc-more"><button type="button" class="sc-go" data-open-study>Read the full case study</button></p><div class="sc-end"></div></div></article>

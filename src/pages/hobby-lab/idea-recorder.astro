@@ -1,0 +1,21 @@
+---
+// /hobby-lab/idea-recorder. The interactive page in src/showcases/idea-recorder, inside the
+// site's own nav, contact section and footer.
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/site/Cta.astro';
+import { showcase } from '../../lib/showcase.js';
+import '../../styles/case.css';
+import '../../styles/lab.css';
+import '../../styles/showcase-fonts.css';
+
+const s = showcase('idea-recorder');
+---
+<Base title="Idea Recorder" description="A mobile app design for catching ideas by voice. Hold the dial, talk for up to 30 seconds, and get a clean one-page write-up." path="/hobby-lab/idea-recorder" ogImage="/assets/og/idea-recorder.png" ogImageWidth={1200} ogImageHeight={600}>
+  <link slot="head" rel="preload" href={s.font} as="font" type="font/woff2" crossorigin>
+  <style is:inline set:html={s.css}></style>
+  <div id="showcase" set:html={s.html} />
+  <script is:inline set:html={s.js}></script>
+
+  <Cta />
+  <script>import '../../scripts/case.js';</script>
+</Base>

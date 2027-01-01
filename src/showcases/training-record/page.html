@@ -1,0 +1,27 @@
+<article class="cs-page ap sc tr" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">The record that decides who is allowed to fly</h1><p>A training module for helicopter operators. I was product owner and sole designer.</p></header>
+
+<section class="stage" data-state="shut" aria-label="Try the gate">
+<div class="stage__bar"><span data-status>Tomorrow’s roster, H145 D3</span><div class="stage__btns"><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="gate" data-gate><div class="gate__l" aria-hidden="true"><span>Trainee</span></div><div class="gate__r"><span class="seat done"><span class="av">AL</span>Alan Latham</span><span class="seat" data-seat><em data-seatt>Seat open</em></span></div><i class="gate__bar" data-bar aria-hidden="true"></i>
+<button type="button" class="pilot" data-pilot aria-label="Put Jason Smith on tomorrow’s flight"><span class="av">JS</span>Jason Smith</button></div>
+<div class="stage__words"><p class="say" data-say>Put Jason on tomorrow’s flight.</p><p class="sub" data-sub>Drag the card across, or press it.</p></div>
+<div class="desk">
+<div class="ng item" data-item><div class="item__h"><div><p class="h">Hydraulic failure, full loss</p><p class="m">TI-303</p></div></div>
+<div class="row"><span class="av">AL</span><b>Alan Latham</b><div class="outs"><i>Performed</i><i>PWD</i><i>Deferred</i><i>Credited</i><i class="on v">Waived</i></div><p class="m">Waiver W-2026-014</p></div>
+<div class="row" data-row><span class="av">JS</span><b>Jason Smith</b><div class="outs" role="group" aria-label="Outcome for Jason Smith"><button type="button" data-o="p">Performed</button><button type="button" data-o="w">PWD</button><button type="button" data-o="d">Deferred</button><button type="button" data-o="c">Credited</button><button type="button" data-o="v">Waived</button></div><p class="m" data-rowmsg>No outcome yet, blocks completion</p></div></div>
+<div class="ng sign" data-sign><span data-signic>{{m:lock}}</span><div><b data-signt>HoT / NPCT countersign</b><p class="m" data-signm>Disabled until every trainee has an outcome on every item.</p></div><button type="button" class="btn" data-pin disabled>Enter PIN and sign</button></div></div>
+</section>
+<p class="stage__note">A sketch in the browser, rebuilt from the Figma components. Names and data are invented.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>Two operators kept training records in Excel: remarks written on paper during the flight, typed up at a desk afterwards, and never connected to the roster that decides who flies tomorrow.</p></section>
+
+<section class="sc-sol"><h2>Solutions</h2>
+<div class="sol w"><div class="txt"><h3>A disabled button says why</h3><p class="t">There are four places where the module refuses to continue: an incomplete syllabus, a blocking eligibility check, an unacknowledged brief, ungraded outcomes. In every one, the reason sits beside the button in a sentence, with the route to fix it.</p></div>
+<div class="tile four"><div class="four__tabs" role="group" aria-label="Where the module stops"><button type="button" aria-pressed="true">Syllabus</button><button type="button" aria-pressed="false">Eligibility</button><button type="button" aria-pressed="false">Brief</button><button type="button" aria-pressed="false">Outcomes</button></div>
+<div class="ng four__card el"><div class="why"><span>{{m:lock}}</span><div aria-live="polite"><p class="h" data-wt></p><p data-wm></p></div></div><div class="four__foot"><button type="button" class="fix" data-fix></button><button type="button" class="btn" data-wb disabled></button></div></div></div></div>
+<div class="sol a"><div class="tile"><img class="el" style="width:86%;left:7%;top:44px" src="img/tr-cascade.webp" alt="The sign-off cascade: four signatures are in, and only the countersign step has a button."></div><h3>Name the irreversible moment, once</h3><p class="t">Only two things in this product can’t be undone: approving a syllabus version and signing a session. Both get a full-width statement of what is about to become unchangeable.</p></div>
+<div class="sol b"><div class="tile"><img class="el" style="width:640px;left:9%;top:44px" src="img/tr-wrote.webp" alt="What the system wrote: a roster entry, dispatch eligibility, the training record and the licence endorsement."></div><h3>Show what the system will write, before it writes it</h3><p class="t">Every screen that causes a record to exist says what record it will be.</p></div></section>
+
+<section class="sc-res"><h2>Result</h2><div><div class="sc-nums"><div><b>30–40 → 10–12 min</b><span>write-up time per trainee</span><small>Reported before, logged after</small></div><div><b>2 of 2</b><span>operators adopted it after a 3-month evaluation</span></div><div><b>15</b><span>people interviewed: 8 instructors, 7 trainees</span></div></div></div></section>
+<p class="sc-more"><button type="button" class="sc-go" data-open-study>Read the full case study</button></p><div class="sc-end"></div></div></article>

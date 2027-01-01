@@ -73,6 +73,16 @@ og/                   Share-card generator for assets/og/*.png (not deployed)
 | App icon tiles and gradient colours | the three `.pocket` cards (`--app-a`, `--app-b`) |
 | Version line date | footer, "v.3.0 · Updated …" (typed by hand) |
 
+## Showcases
+
+Every case study opens on a short interactive **Showcase**, with a floating tab bar to the
+full **Case study** (`src/components/case/Views.astro`, `src/scripts/views.js`). The
+showcase is `src/showcases/<slug>/` (`page.html`, `app.css`, `app.js`), with its images in
+`public/assets/showcase/<slug>/`; `{{i:name}}` puts in an icon from `src/showcases/icons/`.
+A case study without that folder shows its page with no tabs. `/work/<slug>#case-study`, or a
+link to one of its sections, opens the case study directly. `/hobby-lab/carhis` and
+`/hobby-lab/idea-recorder` use the same folders, without tabs.
+
 ## Case studies
 
 `work/` holds one page per Home card. The Home cards link to them. Every page is built

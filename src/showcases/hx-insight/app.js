@@ -1,0 +1,11 @@
+/* Four requests, each one closes eight spreadsheets. */
+{const Q=[['Annual leave request','Ayesha Khan, Product Designer',[['Dates','Wed 14 to Fri 16 Oct'],['Balance','12 available, 9 after'],['Cover','Low on Thursday']],'Approve','Approved. Ayesha knows, and so do HR and finance.'],
+['Frontend engineer needed','Best fit: Zain Abbas, Delivery',[['Match','3 of 3 skills'],['Free time','Fits all 8 weeks'],['Most booked','25% in a week']],'Assign Zain','Booked. Nobody had to ask around on chat.'],
+['Hassan starts soon','Three tasks are late or due soon',[['IT support','7 days late'],['Manager','1 day late'],['New hire','Due tomorrow']],'Nudge all three','Nudged. The other 15 tasks are left alone.'],
+['Missed clock-out','Ayesha Khan, Tue 10 Nov',[['Clocked in','08:56'],['Correction','Out at 19:40'],['Overtime','Adds 1h 40m']],'Approve the fix','Week locked. Payroll gets it directly.']];
+const st=$('.hi .stage'),sh=$('[data-sheets]'),rq=$('[data-rq]'),num=$('[data-num]'),sub=$('[data-sub]');sh.innerHTML=Array.from({length:32},(_,i)=>`<i style="--k:${i%8}"></i>`).join('');const I=$$('i',sh);let n=0,stop=()=>{};const first=sub.textContent;
+function card(focus){const q=Q[n];if(!q){rq.innerHTML='<h3>Payroll, ready to run</h3><p class="s">Approved leave and locked weeks arrive in the columns they already used.</p><div class="f"><button type="button">Bring the sheets back</button></div>';$('button',rq).onclick=reset}
+ else{rq.innerHTML=`<h3>${q[0]}</h3><p class="s">${q[1]}</p><dl>${q[2].map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl><div class="f"><button type="button">${q[3]}</button></div>`;$('button',rq).onclick=act}if(focus)$('button',rq).focus({preventScroll:true})}
+function act(){stop();const a=32-n*8;I.slice((3-n)*8,(4-n)*8).forEach(e=>e.classList.add('off'));sub.textContent=Q[n][4];n++;st.dataset.n=n;$('[data-status]').textContent=n<4?`${4-n} ${n<3?'requests':'request'} left`:'End of the month';$('[data-reset]').hidden=n===4;stop=tween(800,p=>{num.textContent=Math.round(a-8*p)},()=>{if(n===4)sub.textContent='sheets retyped for payroll.'});card(1)}
+function reset(){stop();n=0;st.dataset.n=0;num.textContent=32;sub.textContent=first;I.forEach(e=>e.classList.remove('off'));$('[data-status]').textContent='End of the month';$('[data-reset]').hidden=true;card(1)}
+$('[data-reset]').onclick=reset;card()}

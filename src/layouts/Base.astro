@@ -77,6 +77,8 @@ const og = new URL(ogImage, site).href;
   initScramble();
   initCursor();
 </script>
+{/* Fetch the next page while its link is hovered or pressed */}
+<script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { or: [{ href_matches: '/work/*' }, { href_matches: '/hobby-lab*' }] }, eagerness: 'moderate' }] })}></script>
 </head>
 <body id="top">
 <Sprite />

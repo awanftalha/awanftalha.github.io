@@ -1,0 +1,39 @@
+---
+// The two views of a case study: Showcase (short and interactive, from
+// src/showcases/<slug>) and Case study (the full page, in the slot), with the
+// floating tab bar. Pages without a showcase render as they always did.
+import { hasShowcase, showcase } from '../../lib/showcase.js';
+import '../../styles/showcase-fonts.css';
+import '../../styles/showcase.css';
+import '../../styles/views.css';
+
+const { slug } = Astro.props;
+const s = hasShowcase(slug) ? showcase(slug) : null;
+---
+{s ? (
+  <Fragment>
+    <link rel="preload" href={s.font} as="font" type="font/woff2" crossorigin>
+    <style is:inline set:html={s.css}></style>
+    <div class="viewbar" role="tablist" aria-label="How to view this project" data-views data-on="showcase">
+      <button type="button" role="tab" id="tab-showcase" aria-controls="showcase" aria-selected="true" data-view="showcase">Showcase</button>
+      <button type="button" role="tab" id="tab-study" aria-controls="case-study" aria-selected="false" tabindex="-1" data-view="study">Case study</button>
+      <div class="viewbar__pill" aria-hidden="true"><div class="viewbar__ink"><span>Showcase</span><span>Case study</span></div></div>
+    </div>
+    <div class="views">
+      <div id="showcase" role="tabpanel" aria-labelledby="tab-showcase" set:html={s.html} />
+      <script is:inline set:html={s.js}></script>
+      <div id="case-study" role="tabpanel" aria-labelledby="tab-study" hidden><slot /></div>
+    </div>
+    <script is:inline>
+      /* A link into the case study (#case-study or one of its sections) opens it before first paint. */
+      (function (h, d) {
+        var c = d.getElementById('case-study'), t = h && d.getElementById(decodeURIComponent(h.slice(1)));
+        if (!t || !c.contains(t)) return;
+        c.hidden = false; d.getElementById('showcase').hidden = true;
+        d.querySelector('[data-views]').dataset.on = 'study';
+      })(location.hash, document);
+    </script>
+    <noscript><style is:inline>.viewbar{display:none}#case-study[hidden]{display:block!important}</style></noscript>
+    <script>import '../../scripts/views.js';</script>
+  </Fragment>
+) : <slot />}

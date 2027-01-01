@@ -9,6 +9,7 @@ import PageHeader from '../components/case/PageHeader.astro';
 import PageEnd from '../components/case/PageEnd.astro';
 import Snapshot from '../components/case/Snapshot.astro';
 import { components } from '../components/case/index.js';
+import Views from '../components/case/Views.astro';
 import '../styles/case.css';
 
 const { entry } = Astro.props;
@@ -16,17 +17,19 @@ const d = entry.data;
 const { Content } = await render(entry);
 ---
 <Base title={d.title} description={d.seo.description} path={`/work/${entry.id}`} ogImage={d.seo.ogImage}>
-  <article class="cs-page cs-page--case cs-page--app" aria-labelledby="cs-title">
-    <PageHeader entry={entry} />
-    <div class="cs-body">
-      <div class="cs-content">
-        {d.nda && <Snapshot />}
-        <Content components={components} />
+  <Views slug={entry.id}>
+    <article class="cs-page cs-page--case cs-page--app" aria-labelledby="cs-title">
+      <PageHeader entry={entry} />
+      <div class="cs-body">
+        <div class="cs-content">
+          {d.nda && <Snapshot />}
+          <Content components={components} />
+        </div>
       </div>
-    </div>
-    <PageEnd entry={entry} />
-  </article>
+      <PageEnd entry={entry} />
+    </article>
 
-  <Cta />
+    <Cta />
+  </Views>
   <script>import '../scripts/case.js';</script>
 </Base>

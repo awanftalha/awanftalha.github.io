@@ -1,0 +1,21 @@
+<article class="cs-page ap sc cc" aria-labelledby="sc-t"><div class="sc-in">
+<header class="sc-head"><h1 id="sc-t">Proving a manual answers the regulation</h1><p>Helicopter operators must prove their operations manual answers every EASA requirement. I designed the feature that does the comparison, end to end.</p></header>
+
+<section class="stage" data-v="none" aria-label="Find the answer in the manual">
+<div class="stage__bar"><span>Manual, 214 pages</span><div class="stage__btns"><button type="button" data-read>Let the check read it</button></div></div>
+<div class="stage__words"><p class="q" data-q></p><div class="qs" role="group" aria-label="Requirement"><button type="button" data-r="0" aria-pressed="true">GEN.120</button><button type="button" data-r="1" aria-pressed="false">GEN.110</button><button type="button" data-r="2" aria-pressed="false">GEN.140</button><button type="button" data-r="3" aria-pressed="false">GEN.130</button></div>
+<p class="vd" data-vd></p><p class="sub" data-sub aria-live="polite"></p></div>
+<div class="book" aria-hidden="true"><div class="pg" data-pg></div></div>
+<div class="strip"><canvas data-cv></canvas><input type="range" min="1" max="214" value="112" aria-label="Page of the manual" data-range></div></section>
+<p class="stage__note">A sketch in the browser. The requirements, verdicts and the passage on page 19 come from the Figma file. The manual is invented.</p>
+
+<section class="sc-problem"><h2>Problem</h2><p>Checking a manual against the regulation meant reading two documents side by side, which operators described as five to six days of work per check.</p></section>
+
+<section class="sc-sol"><h2>Solutions</h2>
+<div class="sol b"><div class="tile"><img class="el" style="width:520px;left:10%;top:40px" src="img/cc-list.webp" alt="The requirement list, each with a verdict and the page that matched."></div><h3>The evidence sits next to the verdict</h3><p class="t">Clicking a requirement scrolls the manual to the passage that matched and highlights it.</p></div>
+<div class="sol a"><div class="tile"><img class="el" style="width:600px;left:8%;top:40px" src="img/cc-report.webp" alt="The compliance check report: 118 covered, 12 partially covered, 6 not covered and 4 not applicable."></div><h3>A report you can hand over</h3><p class="t">“I would also like a report at the end of the process, so I can keep it as evidence if the higher-ups ask for it.” That moved the report out of the export menu and into the flow as a designed step.</p></div>
+<div class="sol w"><div class="txt"><h3>Confidence is a sentence, not a score</h3><p class="t">These are people who will be asked to defend the answer, not to tune a model.</p></div>
+<div class="tile conf"><div class="conf__c el"><p class="conf__s" data-cs aria-live="polite">0.62</p><p class="conf__n" data-cn>What do you do next?</p></div><div class="conf__b" role="group" aria-label="Show confidence as"><button type="button" aria-pressed="true" data-c="0">As a score</button><button type="button" aria-pressed="false" data-c="1">As a sentence</button></div></div></div></section>
+
+<section class="sc-res"><h2>Result</h2><div><div class="sc-nums"><div><b>3 months</b><span>from brief to shipped MVP, in use in beta</span></div><div><b>140</b><span>EASA requirements a manual is checked against</span></div><div><b>0</b><span>new components added while designing it</span></div></div><p>Every AI verdict is traced to a page, and the report operators asked for is part of the flow. The time it saves isn’t measured yet.</p></div></section>
+<p class="sc-more"><button type="button" class="sc-go" data-open-study>Read the full case study</button></p><div class="sc-end"></div></div></article>

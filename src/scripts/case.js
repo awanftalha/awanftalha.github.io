@@ -229,7 +229,12 @@ function copyEmail() {
   }));
 }
 
-function init() {
+/* Runs once. On a page with Showcase / Case study tabs, views.js calls it when
+   the case study is first shown, because hidden content can't be measured. */
+let started = false;
+export function start() {
+  if (started) return;
+  started = true;
   rail();
   copyEmail();
   loops();
@@ -242,4 +247,4 @@ function init() {
   if (document.readyState === 'complete') reveals();
   else window.addEventListener('load', reveals, { once: true });
 }
-init();
+if (!document.querySelector('[data-views]')) start();

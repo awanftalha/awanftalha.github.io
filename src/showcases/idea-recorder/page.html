@@ -1,0 +1,63 @@
+<article class="cs-page ir" aria-labelledby="t">
+<header class="cs-head"><h1 class="cs-head__title" id="t">Idea Recorder</h1>
+<p class="cs-head__intro">A mobile app for catching ideas by voice. Hold the dial, talk for up to 30 seconds, and get a clean one-page write-up.</p>
+<dl class="cs-meta"><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Platform</dt><dd>iPhone first</dd></div><div><dt>Version one</dt><dd>Record, transcript, one-pager</dd></div><div><dt>Status</dt><dd>Designed, not built yet</dd></div></dl></header>
+
+<section class="stage" data-state="ready" aria-label="Try the dial">
+<div class="stage__bar"><span data-status>Ready</span><div class="stage__btns"><button type="button" data-toggle>Record</button><button type="button" data-reset hidden>Start over</button></div></div>
+<div class="stage__words"><p class="say" data-say>Say it before you lose it.</p><p class="tx" data-tx hidden></p></div>
+<div class="stage__dial"><div class="dial" tabindex="0" role="slider" aria-label="Recording dial. Space records or pauses, arrow keys move one word." aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="Ready">
+<div class="dial__disc"></div><svg viewBox="-240 -240 480 480" aria-hidden="true"><g data-dots></g><g data-bars></g><g data-knurl stroke="#fff" stroke-opacity=".34" stroke-width="1.2"></g><g data-trail></g><rect x="-2.5" y="-238" width="5" height="26" rx="2.5" fill="#121413"/></svg>
+<div class="dial__hub is-word" data-hub>Hold</div></div><p class="hint" data-hint>Hold to talk. Tap to go hands-free.</p></div></section>
+<p class="stage-note">This is a sketch of the dial in the browser. It plays a sample idea, faster than real time, and never uses your microphone.</p>
+
+<div class="cs-content">
+<header class="head"><p class="cs-section-title">/* 01 The idea */</p><h2>Ideas show up at random moments</h2></header>
+<p>I get app ideas at the wrong time, and I need a fast way to keep them. So the app does one job: it catches what I say out loud and hands it back as a page I can use.</p>
+<div class="scope"><div><h3>In version one</h3><ul><li>Record by voice</li><li>Transcript</li><li>AI-written one-pager</li></ul></div><div class="later"><h3>Left out for now</h3><ul><li>Idea scoring</li><li>Competitor search</li><li>Sunday top three</li></ul></div></div>
+<aside class="cs-note">The second list waits until I've used version one for a couple of weeks. I'm the first user.</aside>
+
+<header class="head"><p class="cs-section-title">/* 02 The dial */</p><h2>One full turn is 30 seconds</h2></header>
+<p>The dial is the record button, the timer and the scrubber. Your voice draws a waveform around its edge as you talk, and turning it moves back and forward through what you said.</p>
+<div class="rules is-wide">
+<figure><img src="img/crop-redo.webp" width="1179" height="1180" alt="The dial turned back to 0:13. The last three seconds of waveform are grey and faded yellow dots trace the finger’s path."><figcaption><b>Turn back to redo</b>Rewind a few seconds, then hold and say that part again. Grey is what gets recorded over.</figcaption></figure>
+<figure><img class="pg" src="img/crop-turning.webp" width="1179" height="700" alt="The word music in a yellow block, with playing above it and You’re below it."><figcaption><b>One notch, one word</b>When you listen back, each notch lands on the next word.</figcaption></figure>
+<figure><img src="img/crop-writing.webp" width="1179" height="790" alt="The waveform half wrapped around the dial and half pulled out into a straight line."><figcaption><b>Then it unwinds</b>While the page is being written, the waveform straightens into a line.</figcaption></figure></div>
+
+<header class="head"><p class="cs-section-title">/* 03 The transcript */</p><h2>It reads the way it was said</h2></header>
+<div class="spec is-wide"><p data-spec></p></div>
+<div class="keys is-wide" role="group" aria-label="Highlight part of the transcript"><button type="button" aria-pressed="false" data-key="loud"><b>Louder words are bolder</b>The weight follows your voice.</button><button type="button" aria-pressed="false" data-key="pause"><b>Pauses are lines</b>You can see where you stopped to think.</button><button type="button" aria-pressed="false" data-key="filler"><b>Filler words are crossed out</b>Still there, but out of the way.</button></div>
+
+<header class="head" id="ai"><p class="cs-section-title">/* 04 The AI */</p><h2>From 28 seconds of talking to one page</h2></header>
+<p>The AI turns the transcript into a problem, an idea and a twist. Each part carries the time it came from, so I can go back and hear myself say it. It also points out what I left unsaid. Pick a line to see its source.</p>
+<div class="ai is-wide"><svg class="wave" aria-hidden="true"></svg><div class="ai__cols"><div><p class="ai__said" data-said></p><p class="ai__why" data-why aria-live="polite"></p></div>
+<div class="sheet"><h3 class="pg-title">A map of good benches</h3><ul>
+<li><button type="button" aria-pressed="true" data-src="13-17"><time>0:13</time><span><b>The problem</b>You’re walking and your back hurts. You need a seat, not a café.</span></button></li>
+<li><button type="button" aria-pressed="false" data-src="3-6.7,17-20.9"><time>0:03</time><span><b>The idea</b>A map with only benches on it. It tells you how far, and which way.</span></button></li>
+<li><button type="button" aria-pressed="false" data-src="21-28"><time>0:21</time><span><b>The twist</b>People rate the sit, not the place.</span></button></li>
+<li><button type="button" aria-pressed="false" data-src=""><span class="none"></span><span><b>You didn’t say</b>Who adds the first hundred benches?</span></button></li></ul></div></div></div>
+<ol class="path is-wide"><li><b>The phone listens</b>Apple’s on-device speech tools make the transcript and time every word.</li><li><b>A small server passes it on</b>One function sits in between, so the API key never ships inside the app.</li><li><b>An AI model writes the page</b>An AI API, such as Claude Haiku 5.5, turns the transcript into the one-pager.</li></ol>
+<aside class="cs-note">This is the proposed build, and it isn’t final. The bench map is a placeholder idea, not real output.</aside>
+
+<header class="head"><p class="cs-section-title">/* 05 Screens */</p><h2>From the first word to the full list</h2></header>
+<div class="shots is-wide"><figure><button type="button" aria-label="Open Ready"><img src="img/ready.webp" width="824" height="1786" alt="Ready screen: Say it before you lose it, above the dial with Hold in the middle."></button><figcaption><b>Ready</b>Hold to talk, or tap to go hands-free.</figcaption></figure>
+<figure><button type="button" aria-label="Open Recording"><img src="img/recording.webp" width="824" height="1786" alt="Recording screen, fully yellow: the live transcript above the dial at 0:16."></button><figcaption><b>Recording</b>The transcript appears live. Let go to keep it.</figcaption></figure>
+<figure><button type="button" aria-label="Open Turn back to redo"><img src="img/redo.webp" width="824" height="1786" alt="Paused screen: the dial turned back to 0:13 and the last words crossed out."></button><figcaption><b>Turn back to redo</b>Rewind and record over the last few seconds.</figcaption></figure>
+<figure><button type="button" aria-label="Open Writing it up"><img src="img/writing.webp" width="824" height="1786" alt="Straightening it out: the waveform pulling off the dial into a line, with progress below."></button><figcaption><b>Writing it up</b>The waveform unwinds into a line.</figcaption></figure>
+<figure><button type="button" aria-label="Open Listen back"><img src="img/listen.webp" width="824" height="1786" alt="Listen back screen: the full transcript with the word hurts highlighted at 0:16."></button><figcaption><b>Listen back</b>The current word is highlighted.</figcaption></figure>
+<figure><button type="button" aria-label="Open Turning the dial"><img src="img/turning.webp" width="824" height="1786" alt="Turning screen: the word music large in a yellow block, its neighbours above and below."></button><figcaption><b>Turning the dial</b>One notch moves one word.</figcaption></figure>
+<figure><button type="button" aria-label="Open The page"><img src="img/page.webp" width="824" height="1786" alt="A map of good benches: a one-page write-up with the problem, the idea, the twist and what was not said."></button><figcaption><b>The page</b>Times link back to the recording, and the last line is what was left unsaid.</figcaption></figure>
+<figure><button type="button" aria-label="Open All ideas"><img src="img/ideas.webp" width="824" height="1786" alt="7 ideas: a list where each idea has its own small dial and waveform."></button><figcaption><b>All ideas</b>Each idea is shown with its own waveform.</figcaption></figure>
+</div>
+
+<header class="head"><p class="cs-section-title">/* 06 The system */</p><h2>Black, cool grey and one yellow</h2></header>
+<p>Yellow has one strict job at full size: a full yellow screen always means recording is live. In smaller doses it marks your finger, the current word and the main action.</p>
+<div class="sys is-wide"><div class="k"><div class="aa" aria-hidden="true">Aa</div><p>Host Grotesk<small>One typeface, Light to ExtraBold</small></p></div><div class="g"><div class="wts" aria-hidden="true"><span style="font-weight:300">quiet</span><span style="font-weight:500">normal</span><span style="font-weight:800">loud</span></div><p>Cool grey<small>#E4E7E6</small></p></div><div class="y"><span>Live</span><p>Yellow<small>#FFD21F</small></p></div></div>
+<section class="cs-stats is-wide" aria-label="In numbers"><div class="cs-stat"><p class="cs-stat__value">8</p><p class="cs-stat__label">screens</p></div><div class="cs-stat"><p class="cs-stat__value">3</p><p class="cs-stat__label">components</p></div><div class="cs-stat"><p class="cs-stat__value">9</p><p class="cs-stat__label">colour variables</p></div><div class="cs-stat"><p class="cs-stat__value">7</p><p class="cs-stat__label">text styles</p></div></section>
+
+<header class="head"><p class="cs-section-title">/* 07 Open and next */</p><h2>What I still have to find out</h2></header>
+<div class="open is-wide"><div class="q"><h3>Open questions</h3><ul><li>Does Apple’s transcript handle the languages I really speak in, including when I mix them?</li><li>Does it keep filler words? If not, is a paid speech API worth it?</li><li>What happens to a recording longer than 30 seconds?</li><li>Where are recordings stored, and for how long?</li><li>What is it finally called? Idea Recorder is a working name, and the logo and icon come later.</li></ul></div>
+<div class="n"><h3>Next steps</h3><ol><li>Test a 30-second recording with Apple’s speech tools</li><li>Link the Figma screens into a clickable prototype</li><li>Build the dial and recorder</li><li>Add the one-pager</li></ol><h3>Proposed release</h3><ul><li>iPhone first, on iOS 26. TestFlight and the App Store need an Apple Developer account, at $99 a year.</li></ul></div></div>
+<p class="back"><a href="/hobby-lab"><svg aria-hidden="true"><use href="#i-out"/></svg>Back to Hobby Lab</a></p>
+</div></article>
+<dialog class="cs-lightbox" aria-label="Image viewer" data-lenis-prevent><div class="cs-lightbox__bar"><p class="cs-lightbox__count" aria-live="polite"></p><button class="btn-line" type="button" data-lb="close">Close</button></div><figure class="cs-lightbox__stage"><img alt=""><figcaption class="cs-lightbox__caption"></figcaption></figure><div class="cs-lightbox__nav"><button class="btn-line" type="button" data-lb="prev">Previous</button><button class="btn-line" type="button" data-lb="next">Next</button></div></dialog>
